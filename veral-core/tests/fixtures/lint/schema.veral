@@ -1,0 +1,22 @@
+# The smallest schema that `veral show` and `veral lint` read: terms, requirements and scenarios. Placeholder words only.
+enum Status: draft | approved | retired
+enum Obligation: shall | should | may
+
+class Term
+    id          identifier
+    word        text
+
+class Requirement
+    id           identifier /R-[0-9]+/
+    system       Term
+    obligation   Obligation
+    when?        text
+    response     text
+    status       Status
+    source?      text
+
+class Scenario
+    id          identifier /S-[0-9]+/
+    verifies+   Requirement
+    when        text
+    then+       text

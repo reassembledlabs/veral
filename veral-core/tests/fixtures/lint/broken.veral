@@ -1,0 +1,6 @@
+Requirement R-8
+    system     thing
+    obligation shall
+    response   placeholder response A.
+    status     approved
+    bogus      placeholder

@@ -1,0 +1,2 @@
+# Extra Debian packages for the linux workflow, one package name a line. Blank lines and lines that start with # are ignored.
+# git is always installed. Add a name here only when a test needs a tool that the slim image does not have.

@@ -1,0 +1,6 @@
+Item i1
+    name    Placeholder line A.
+    note
+        Placeholder line B on the continuation line.
+    more    Placeholder line C,
+        continued here.

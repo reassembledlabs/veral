@@ -1,0 +1,5 @@
+slots Item by kind: p | q
+    a   none
+    b   p
+    c   p q
+    d   at least 2

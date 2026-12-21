@@ -1,0 +1,3 @@
+class Term
+    id         identifier
+    broader?   Termm

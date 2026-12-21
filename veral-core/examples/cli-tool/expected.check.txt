@@ -1,0 +1,4 @@
+structure ok: 18 items in 3 files (5 Term, 6 Requirement, 3 Scenario, 1 Person, 3 Outcome)
+Outcome by standing: 1 proposed, 2 adopted
+checked:      well-formed; references resolve; ids match their patterns; 6 if-then rules; 1 slot table; 1 referenced-by rule; 1 gate rule; 1 rank table
+not checked:  requirements agreeing with each other; slot text matching the glossary; scenarios fitting their requirement; meaning per pattern

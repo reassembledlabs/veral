@@ -1,0 +1,6 @@
+# Copy of the `scenarios` profile of the repository's .config/nextest.toml.
+[profile.scenarios]
+retries = 0
+
+[profile.scenarios.junit]
+path = "junit.xml"

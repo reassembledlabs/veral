@@ -1,0 +1,37 @@
+error: missing-field
+  schema-slots.veral:11:1
+  The slot table for Thing by kind has no line for `c`.
+
+  11 | slots Thing by kind: x | y | z
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  Expected: one line for each value of the enum.
+
+error: syntax
+  schema-slots.veral:11:30
+  The slot `z` of Thing is not optional; mark it `?` in the class.
+
+  11 | slots Thing by kind: x | y | z
+     |                              ^
+
+  Expected: a field marked `?`.
+
+error: repeated-field
+  schema-slots.veral:13:5
+  The slot table for Thing by kind has two lines for `a`.
+
+  13 |     a  y
+     |     ^
+
+  Expected: one line for each value of the enum.
+
+error: syntax
+  schema-slots.veral:14:17
+  `at least 5` is out of range; the table has 3 slots, so the number is 1 to 3.
+
+  14 |     b  at least 5
+     |                 ^
+
+  Expected: a number from 1 to the number of slots.
+
+4 problems in 1 file.

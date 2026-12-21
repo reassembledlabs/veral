@@ -1,0 +1,5 @@
+# A comment at depth 0.
+Item a
+    # A comment at depth 4.
+    note  Placeholder text # not a comment
+        # at depth 8 this is text

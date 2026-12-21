@@ -1,0 +1,13 @@
+Term requirement
+    word       requirement
+    kind       no
+        pe
+    meaning    A placeholder meaning.
+
+Requirement R-1
+    pattern    ubiquitous
+    system     requirement
+    obligation shall
+    response   Placeholder response A.
+    status     draft
+    uses       requirement

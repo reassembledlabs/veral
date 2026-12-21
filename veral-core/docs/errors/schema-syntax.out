@@ -1,0 +1,11 @@
+error: syntax
+  schema-syntax.veral:2:1
+  `clas` does not start an enum, a class, a rule, a slots table, a summary or a rank.
+
+  2 | clas Thing
+    | ^^^^
+
+  Expected: enum, class, rule, slots, summary or rank at the start of the line.
+  Did you mean `class`?
+
+1 problem in 1 file.

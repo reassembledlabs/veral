@@ -1,0 +1,1305 @@
+{
+  "checked": [
+    "well-formed",
+    "references resolve",
+    "ids match their patterns",
+    "6 if-then rules",
+    "1 slot table",
+    "1 referenced-by rule",
+    "1 gate rule",
+    "1 rank table"
+  ],
+  "digest": "h2:c164d4593b30c3ef17691ed9d107a04f750f5d9d89849db680c9313bb779e720",
+  "format": "veral-spec/1",
+  "hash_scheme": "h2",
+  "items": [
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "alarm"
+        ],
+        [
+          "kind",
+          "action"
+        ],
+        [
+          "meaning",
+          "A sound that the tool makes when the time runs out."
+        ]
+      ],
+      "hash": "h2:adfb5e59f6119f15bbce8eeb7e941af2a15cdbc7749fd200de50c34101629f16",
+      "id": "alarm",
+      "qid": "cli-tool:Term:alarm"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "countdown"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "The command-line tool that counts down from a duration."
+        ]
+      ],
+      "hash": "h2:682e71bfba46fe1608556099206abb47b369b6b00a7802da56da43963835b33f",
+      "id": "countdown",
+      "qid": "cli-tool:Term:countdown"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "duration"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "A length of time that the user gives when starting the tool. The tool counts it down to zero."
+        ]
+      ],
+      "hash": "h2:bdb6be72de7a4f6d5efdd3b1ec15bc77192f27ce29e744c8580ec1833fff1a0a",
+      "id": "duration",
+      "qid": "cli-tool:Term:duration"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "expiry"
+        ],
+        [
+          "kind",
+          "event"
+        ],
+        [
+          "meaning",
+          "The moment when the time left reaches zero."
+        ]
+      ],
+      "hash": "h2:9023b44a5091ed8c7cd936a564d3b4bafdcc0e7977caacddd2dec28919db700d",
+      "id": "expiry",
+      "qid": "cli-tool:Term:expiry"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "time left"
+        ],
+        [
+          "kind",
+          "relation"
+        ],
+        [
+          "meaning",
+          "The link from a running countdown to the part of its duration that has not passed."
+        ]
+      ],
+      "hash": "h2:00d38194bc0b7c5f5757a497d99f63c58646b6c8e8b1a5249acb825d6edf3a06",
+      "id": "remaining",
+      "qid": "cli-tool:Term:remaining"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 2
+        },
+        "sentence": "The countdown shall show the time left in minutes and seconds.",
+        "verified_by": [
+          "S-1"
+        ],
+        "words": 11
+      },
+      "fields": [
+        [
+          "pattern",
+          "ubiquitous"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "response",
+          "show the time left in minutes and seconds."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "remaining"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:254cf88686b36cb69026821e2b2b969df4fc2ccdec104f74e9113941598bb43d",
+      "id": "R-1",
+      "qid": "cli-tool:Requirement:R-1"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 1
+        },
+        "sentence": "When the user starts the tool with a duration, the countdown shall count down from that duration and print the time left every second.",
+        "verified_by": [
+          "S-2"
+        ],
+        "words": 24
+      },
+      "fields": [
+        [
+          "pattern",
+          "event"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "when",
+          "the user starts the tool with a duration"
+        ],
+        [
+          "response",
+          "count down from that duration and print the time left every second."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "duration"
+        ],
+        [
+          "serves",
+          "O-2"
+        ]
+      ],
+      "hash": "h2:9be576b7aa39045556d587d5e22708c43b8708f830b885ca5e458819f5f283df",
+      "id": "R-2",
+      "qid": "cli-tool:Requirement:R-2"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 1
+        },
+        "sentence": "If the user gives a duration of zero or less, then the countdown shall refuse to start and say that the duration must be more than zero.",
+        "verified_by": [
+          "S-3"
+        ],
+        "words": 27
+      },
+      "fields": [
+        [
+          "pattern",
+          "unwanted"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "if",
+          "the user gives a duration of zero or less"
+        ],
+        [
+          "response",
+          "refuse to start and say that the duration must be more than zero."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "duration"
+        ],
+        [
+          "serves",
+          "O-1"
+        ],
+        [
+          "serves",
+          "O-2"
+        ]
+      ],
+      "hash": "h2:99c7aaa0a523fb7f26c06cb768b1baec16fe5a1491eb1b42d4c52820288f29e4",
+      "id": "R-3",
+      "qid": "cli-tool:Requirement:R-3"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "provisional",
+          "tier": 3
+        },
+        "sentence": "Where the user asks for an alarm, the countdown may ring the alarm when the time runs out and stop it when the user presses any key.",
+        "verified_by": [],
+        "words": 27
+      },
+      "fields": [
+        [
+          "pattern",
+          "optional"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "may"
+        ],
+        [
+          "where",
+          "the user asks for an alarm"
+        ],
+        [
+          "response",
+          "ring the alarm when the time runs out and stop it when the user presses any key."
+        ],
+        [
+          "status",
+          "draft"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "alarm"
+        ],
+        [
+          "uses",
+          "expiry"
+        ],
+        [
+          "serves",
+          "O-3"
+        ]
+      ],
+      "hash": "h2:ebf435a886282d63a1e38f40441d4683a983ecd6627e6940451e0af51b520334",
+      "id": "R-4",
+      "qid": "cli-tool:Requirement:R-4"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 2
+        },
+        "sentence": "While the countdown is paused, when the user presses the resume key, the countdown should go on from the time that was left.",
+        "verified_by": [],
+        "words": 23
+      },
+      "fields": [
+        [
+          "pattern",
+          "complex"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "should"
+        ],
+        [
+          "while",
+          "the countdown is paused"
+        ],
+        [
+          "when",
+          "the user presses the resume key"
+        ],
+        [
+          "response",
+          "go on from the time that was left."
+        ],
+        [
+          "status",
+          "draft"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "remaining"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:ea9d0fba14ba86e979a1955d9bdda6b945bfe5a021260c02a93b6cf889faa708",
+      "id": "R-5",
+      "qid": "cli-tool:Requirement:R-5"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 2
+        },
+        "sentence": "While the countdown is running, the countdown shall keep the time left on one line of the screen.",
+        "verified_by": [],
+        "words": 18
+      },
+      "fields": [
+        [
+          "pattern",
+          "state"
+        ],
+        [
+          "system",
+          "countdown"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "while",
+          "the countdown is running"
+        ],
+        [
+          "response",
+          "keep the time left on one line of the screen."
+        ],
+        [
+          "status",
+          "retired"
+        ],
+        [
+          "uses",
+          "countdown"
+        ],
+        [
+          "uses",
+          "remaining"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:a780095e48e889d82067a9dbad5cadbc3f6be4e526d447ee451ac52722413131",
+      "id": "R-6",
+      "qid": "cli-tool:Requirement:R-6"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-1"
+        ],
+        [
+          "given",
+          "The countdown has been running for a while."
+        ],
+        [
+          "when",
+          "The user looks at the screen."
+        ],
+        [
+          "then",
+          "The time left is shown in minutes and seconds."
+        ]
+      ],
+      "hash": "h2:49a954f3e6b7d7146bed4af619a3f2f9f1b6f8926f53e4f99b3ecd6d3af69a6d",
+      "id": "S-1",
+      "qid": "cli-tool:Scenario:S-1"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-2"
+        ],
+        [
+          "when",
+          "The user starts the tool with a duration of Placeholder duration A."
+        ],
+        [
+          "then",
+          "The time left is printed every second."
+        ],
+        [
+          "then",
+          "The count stops at zero."
+        ]
+      ],
+      "hash": "h2:78df12da575b1265942bae5bbff4ee9a248f5681aade6f4feb654d76b2cae00d",
+      "id": "S-2",
+      "qid": "cli-tool:Scenario:S-2"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-3"
+        ],
+        [
+          "when",
+          "The user starts the tool with a duration of zero."
+        ],
+        [
+          "then",
+          "The tool refuses to start."
+        ],
+        [
+          "then",
+          "The message says that the duration must be more than zero."
+        ]
+      ],
+      "hash": "h2:61f27eb792c12ae7665827cf76baff4c9d42cfe2192604e470f492622209b393",
+      "id": "S-3",
+      "qid": "cli-tool:Scenario:S-3"
+    },
+    {
+      "class": "Person",
+      "derived": {},
+      "fields": [
+        [
+          "role",
+          "TODO(someone): the role of this person"
+        ]
+      ],
+      "hash": "h2:636742a3225a3de94747f31fae2e3c2db8b98c0863eb8e68a62d5ed589fc976a",
+      "id": "u-1",
+      "qid": "cli-tool:Person:u-1"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome A"
+        ],
+        [
+          "standing",
+          "adopted"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-1"
+        ],
+        [
+          "evidence",
+          "SAMPLE: evidence A"
+        ]
+      ],
+      "hash": "h2:65c9f66fd1fd4c18d161e3278ea9331436a65c9b3eb917420ec9f233b8919a4d",
+      "id": "O-1",
+      "qid": "cli-tool:Outcome:O-1"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome B"
+        ],
+        [
+          "standing",
+          "adopted"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-1"
+        ],
+        [
+          "evidence",
+          "SAMPLE: evidence B"
+        ]
+      ],
+      "hash": "h2:cba971ff2f75c89f5943e6e997d976dc4c9abe1db01998fac3403f7db2db3d00",
+      "id": "O-2",
+      "qid": "cli-tool:Outcome:O-2"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome C"
+        ],
+        [
+          "standing",
+          "proposed"
+        ],
+        [
+          "written_by",
+          "agent"
+        ]
+      ],
+      "hash": "h2:1d40773413c4d2e3a1b64b0103f3616f85226203c9038b66b2e9fd67e1b4541c",
+      "id": "O-3",
+      "qid": "cli-tool:Outcome:O-3"
+    },
+    {
+      "class": "rank",
+      "derived": {},
+      "fields": [
+        [
+          "1",
+          "O-2"
+        ],
+        [
+          "2",
+          "O-1"
+        ],
+        [
+          "3",
+          "O-3"
+        ]
+      ],
+      "hash": "h2:943934eca16e9f8ab43bd2a9356287b8d2d7e8d329355e14d956bb69982ac32a",
+      "id": "Outcome",
+      "qid": "cli-tool:rank:Outcome"
+    }
+  ],
+  "links": [
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Term",
+        "remaining"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "duration"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Outcome",
+        "O-2"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "duration"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Outcome",
+        "O-2"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "alarm"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "expiry"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Outcome",
+        "O-3"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "remaining"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "countdown"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "remaining"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-1"
+      ],
+      "to": [
+        "Requirement",
+        "R-1"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-2"
+      ],
+      "to": [
+        "Requirement",
+        "R-2"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-3"
+      ],
+      "to": [
+        "Requirement",
+        "R-3"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-1"
+      ],
+      "to": [
+        "Person",
+        "u-1"
+      ],
+      "type": "adopted_by"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-2"
+      ],
+      "to": [
+        "Person",
+        "u-1"
+      ],
+      "type": "adopted_by"
+    }
+  ],
+  "map": {
+    "at": [
+      {
+        "fields": [
+          19,
+          20,
+          21
+        ],
+        "item": [
+          "Term",
+          "alarm"
+        ],
+        "line": 18,
+        "source": 2
+      },
+      {
+        "fields": [
+          8,
+          9,
+          10
+        ],
+        "item": [
+          "Term",
+          "countdown"
+        ],
+        "line": 7,
+        "source": 2
+      },
+      {
+        "fields": [
+          13,
+          14,
+          15
+        ],
+        "item": [
+          "Term",
+          "duration"
+        ],
+        "line": 12,
+        "source": 2
+      },
+      {
+        "fields": [
+          24,
+          25,
+          26
+        ],
+        "item": [
+          "Term",
+          "expiry"
+        ],
+        "line": 23,
+        "source": 2
+      },
+      {
+        "fields": [
+          29,
+          30,
+          31
+        ],
+        "item": [
+          "Term",
+          "remaining"
+        ],
+        "line": 28,
+        "source": 2
+      },
+      {
+        "fields": [
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "item": [
+          "Requirement",
+          "R-1"
+        ],
+        "line": 35,
+        "source": 2
+      },
+      {
+        "fields": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "item": [
+          "Requirement",
+          "R-2"
+        ],
+        "line": 45,
+        "source": 2
+      },
+      {
+        "fields": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "item": [
+          "Requirement",
+          "R-3"
+        ],
+        "line": 56,
+        "source": 2
+      },
+      {
+        "fields": [
+          69,
+          70,
+          71,
+          72,
+          73,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "item": [
+          "Requirement",
+          "R-4"
+        ],
+        "line": 68,
+        "source": 2
+      },
+      {
+        "fields": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91
+        ],
+        "item": [
+          "Requirement",
+          "R-5"
+        ],
+        "line": 81,
+        "source": 2
+      },
+      {
+        "fields": [
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102
+        ],
+        "item": [
+          "Requirement",
+          "R-6"
+        ],
+        "line": 93,
+        "source": 2
+      },
+      {
+        "fields": [
+          107,
+          108,
+          109,
+          110
+        ],
+        "item": [
+          "Scenario",
+          "S-1"
+        ],
+        "line": 106,
+        "source": 2
+      },
+      {
+        "fields": [
+          113,
+          114,
+          115,
+          116
+        ],
+        "item": [
+          "Scenario",
+          "S-2"
+        ],
+        "line": 112,
+        "source": 2
+      },
+      {
+        "fields": [
+          119,
+          120,
+          121,
+          122
+        ],
+        "item": [
+          "Scenario",
+          "S-3"
+        ],
+        "line": 118,
+        "source": 2
+      },
+      {
+        "fields": [
+          4
+        ],
+        "item": [
+          "Person",
+          "u-1"
+        ],
+        "line": 3,
+        "source": 0
+      },
+      {
+        "fields": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "item": [
+          "Outcome",
+          "O-1"
+        ],
+        "line": 4,
+        "source": 1
+      },
+      {
+        "fields": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "item": [
+          "Outcome",
+          "O-2"
+        ],
+        "line": 11,
+        "source": 1
+      },
+      {
+        "fields": [
+          19,
+          20,
+          21
+        ],
+        "item": [
+          "Outcome",
+          "O-3"
+        ],
+        "line": 18,
+        "source": 1
+      },
+      {
+        "fields": [
+          25,
+          26,
+          27
+        ],
+        "item": [
+          "rank",
+          "Outcome"
+        ],
+        "line": 24,
+        "source": 1
+      }
+    ],
+    "sources": [
+      {
+        "file": "examples/cli-tool/people.veral",
+        "hash": "h2:89add98469055ea6bce0f0eb2499b09206b05c8a6e066d04eeb30634a184dacc"
+      },
+      {
+        "file": "examples/cli-tool/outcomes.veral",
+        "hash": "h2:4ca56e93390c11ed2fc2a6767e4db1cc943e00fe9af791b0b844ba7f37f7f354"
+      },
+      {
+        "file": "examples/cli-tool/requirements.veral",
+        "hash": "h2:1072d24b39234aa219d091aab1017eed06945d3c863d098a3b2bb34b82c29d01"
+      }
+    ]
+  },
+  "not_checked": [
+    "requirements agreeing with each other",
+    "slot text matching the glossary",
+    "scenarios fitting their requirement",
+    "meaning per pattern"
+  ],
+  "produced_by": {
+    "tool": "veral",
+    "version": "0.2.0"
+  },
+  "schema_hash": "h2:f7e33ed225f42b9b78d79ccf4797f53faf524361ecb73c3a1b1d98c2c0e4e095",
+  "spec": "cli-tool"
+}

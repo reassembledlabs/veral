@@ -1,0 +1,66 @@
+# A valid set: every standing, an approved requirement that passes the gate, and a rank block with a gap in its tiers.
+# Every why and evidence is a SAMPLE or a TODO(someone) placeholder, never a reason.
+
+Term term-a
+    word       placeholder system
+    kind       thing
+    meaning    Placeholder meaning A.
+
+Outcome O-1
+    why        SAMPLE: a stated outcome A
+    standing   adopted
+    written_by human
+    adopted_by p-a
+    evidence   SAMPLE: evidence A
+
+Outcome O-2
+    why        SAMPLE: a stated outcome B
+    standing   adopted
+    written_by human
+    adopted_by p-a
+
+Outcome O-3
+    why        SAMPLE: a stated outcome C
+    standing   proposed
+    written_by agent
+
+Outcome O-4
+    why        SAMPLE: a stated outcome D
+    standing   held
+    written_by human
+
+Outcome O-5
+    why        TODO(someone): the why in your words
+    standing   unwritten
+    written_by agent
+
+Outcome O-6
+    why        SAMPLE: a stated outcome E
+    standing   retired
+    written_by human
+
+Requirement R-1
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response A.
+    status     approved
+    uses       term-a
+    waiver     Placeholder waiver A.
+    serves     O-1
+    serves     O-2
+
+Requirement R-2
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response B.
+    status     draft
+    uses       term-a
+    serves     O-3
+    serves     O-4
+
+rank Outcome
+    1  O-1
+    2  O-2 O-3
+    4  O-4

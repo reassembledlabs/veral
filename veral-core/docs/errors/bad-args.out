@@ -1,0 +1,8 @@
+usage: veral check <schema> <data>... [--format text|json]
+       veral show <schema> <data>...
+       veral emit <schema> <data>... --out <path> [--spec <name>]
+       veral lint <schema> <data>... [--all]
+
+lint checks the length of the sentence, banned words, the obligation and the source line, and an adopted outcome that no requirement serves; voice, tense and one thing in each sentence stay a human review.
+
+Run `veral --help` for all commands.

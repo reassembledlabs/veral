@@ -1,0 +1,3 @@
+Scenario S-1
+    when       Placeholder trigger A.
+    then       Placeholder outcome A.

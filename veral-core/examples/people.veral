@@ -1,0 +1,4 @@
+# The people. This file is its own file on purpose: only its owner edits it. The checker cannot prove who typed `adopted_by` or
+# `written_by human`; an agent may add `serves` links, and the gate plus a human's approval is the check.
+Person u-1
+    role       TODO(someone): the role of this person

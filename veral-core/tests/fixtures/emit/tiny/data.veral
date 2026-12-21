@@ -1,0 +1,21 @@
+Part p-2
+    word    Placeholder word A
+
+Part p-10
+    word    Placeholder word B
+
+Box B-1
+    lines    Placeholder line Z
+    title    Placeholder title
+    parts    p-2
+    label    Placeholder label
+    level    high
+    parts    p-10
+    lines    Placeholder line A
+
+Box B-2
+    label    Placeholder label two
+    level    low
+
+rank Box
+    1  B-2  B-1

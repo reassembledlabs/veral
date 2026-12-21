@@ -1,0 +1,5 @@
+class Plain
+    id    identifier
+
+class Patterned
+    id    identifier /P-[0-9]+/

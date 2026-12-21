@@ -1,0 +1,78 @@
+# The schema the crate ships: requirements in EARS patterns, plus the outcome layer: what a requirement serves,
+# who adopted the outcome, and the order of the outcomes in tiers. The words of the data are placeholders; the structure is the point.
+enum TermKind: thing | state | event | action | relation
+enum Status: draft | approved | retired
+enum EarsPattern: ubiquitous | event | state | unwanted | optional | complex
+enum Obligation: shall | should | may
+enum Standing: unwritten | proposed | held | adopted | retired
+enum Hand: human | agent
+
+class Term
+    id          identifier
+    word        text
+    kind        TermKind
+    meaning     text
+    broader?    Term
+    see_also*   Term
+
+class Requirement
+    id           identifier /R-[0-9]+/
+    title?       text unhashed
+    pattern      EarsPattern
+    system       Term
+    obligation   Obligation
+    when?        text
+    while?       text
+    if?          text
+    where?       text
+    response     text
+    status       Status unhashed
+    owner?       text unhashed
+    approved_by? text unhashed
+    approved_at? text unhashed
+    uses+        Term
+    serves+      Outcome
+    waiver?      text
+    source?      text
+
+class Scenario
+    id          identifier /S-[0-9]+/
+    verifies+   Requirement
+    given*      text
+    when        text
+    then+       text
+
+class Person
+    id          identifier
+    role        text
+
+class Outcome
+    id          identifier /O-[0-9]+/
+    why         text
+    standing    Standing
+    written_by  Hand
+    adopted_by? Person
+    evidence?   text
+
+slots Requirement by pattern: when | while | if | where
+    ubiquitous  none
+    event       when
+    state       while
+    unwanted    if
+    optional    where
+    complex     at least 2
+
+rule Requirement: if status = approved then referenced by Scenario.verifies or waiver not empty
+rule Requirement: if status = approved then every serves has standing = adopted
+
+# who owns an outcome: an adopted one names a Person, a proposed, held or unwritten one none; a retired one may keep the name
+rule Outcome: if standing = adopted then adopted_by not empty
+rule Outcome: if standing = proposed then adopted_by empty
+rule Outcome: if standing = held then adopted_by empty
+rule Outcome: if standing = unwritten then adopted_by empty
+# an adopted outcome is in someone's own words (that some requirement serves it is a `veral lint` finding, not a check rule)
+rule Outcome: if standing = adopted then why not placeholder
+rule Outcome: if standing = adopted then evidence not placeholder
+
+summary Outcome by standing
+rank Outcome by standing: allow adopted proposed held, require adopted

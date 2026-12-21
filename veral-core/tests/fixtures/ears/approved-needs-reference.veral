@@ -1,0 +1,7 @@
+Requirement R-1
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response A.
+    status     approved
+    uses       term-a

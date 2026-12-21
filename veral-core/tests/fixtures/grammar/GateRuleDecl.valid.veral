@@ -1,0 +1,8 @@
+enum Pick: aa | ab
+
+class Item
+    id      identifier
+    chosen  Pick
+    tags*   Item
+
+rule Item: if chosen = aa then every tags has chosen = ab

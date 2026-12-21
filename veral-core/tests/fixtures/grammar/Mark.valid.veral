@@ -1,0 +1,6 @@
+class Item
+    id      identifier
+    one     text
+    maybe?  text
+    many*   text
+    some+   text

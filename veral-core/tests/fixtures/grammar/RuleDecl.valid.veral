@@ -1,0 +1,11 @@
+enum Pick: aa | ab
+
+class Item
+    id      identifier
+    chosen  Pick
+    tags*   text
+
+rule Item: if chosen = aa then tags not empty
+rule Item : if chosen = ab then tags not empty
+rule Item: if chosen = aa then tags empty
+rule Item :  if chosen = ab then if empty

@@ -1,0 +1,16 @@
+# A tiny schema for the first chapter of the guide: what a file may hold.
+enum Size: small | medium | large
+
+class Part
+    id         identifier
+    word       text
+
+class Box
+    id         identifier /B-[0-9]+/
+    label      text
+    size       Size
+    note?      text
+    parts*     Part
+
+# a large box must say why it is large
+rule Box: if size = large then note not empty

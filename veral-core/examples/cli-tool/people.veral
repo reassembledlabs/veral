@@ -1,0 +1,4 @@
+# The people of the command-line example. One Person, and a placeholder role.
+
+Person u-1
+    role       TODO(someone): the role of this person

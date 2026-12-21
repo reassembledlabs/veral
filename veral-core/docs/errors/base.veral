@@ -1,0 +1,25 @@
+# The shared base of the error cases. It holds no fault. A case file is checked together with it, so a case can name a Term,
+# a Person and an Outcome that exist. The schema is the shipped one, ../../examples/schema.veral.
+# It holds no adopted outcome, so no rank block is needed here (an adopted outcome must be in a tier).
+
+Person u-1
+    role       TODO(someone): the role of this person
+
+Outcome O-2
+    why        SAMPLE: a stated outcome B
+    standing   proposed
+    written_by agent
+
+Term service
+    word       service
+    kind       thing
+    meaning    A placeholder meaning.
+
+Requirement R-1
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2

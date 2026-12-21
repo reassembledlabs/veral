@@ -1,0 +1,158 @@
+# The faults of the data, one block for each. The comment above a block names its fault. Checked together with base.veral.
+
+# unknown-field, with a did-you-mean
+Term t-1
+    word       one
+    wrd        one
+    kind       thing
+    meaning    A placeholder meaning.
+
+# unknown-value, with a did-you-mean
+Term t-2
+    word       two
+    kind       thng
+    meaning    A placeholder meaning.
+
+# missing-field
+Term t-3
+    word       three
+    kind       thing
+
+# repeated-field
+Term t-4
+    word       four
+    word       four again
+    kind       thing
+    meaning    A placeholder meaning.
+
+# bad-id: the id does not match the pattern of its class
+Requirement RX-5
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2
+
+# bad-id: an id used twice (this one is the id of the Term in base.veral)
+Term service
+    word       service
+    kind       thing
+    meaning    A placeholder meaning.
+
+# unknown-class
+Widget w-1
+    word       one
+
+# unknown-term, twice: a name that is no Term, and an id that is no Outcome
+Requirement R-6
+    pattern    ubiquitous
+    system     servce
+    obligation shall
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-9
+
+# rule-failed, the slot table: an event needs its `when` line
+Requirement R-7
+    pattern    event
+    system     service
+    obligation shall
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2
+
+# rule-failed, the slot table: a ubiquitous requirement uses no slot
+Requirement R-8
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    when       something happens
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2
+
+# rule-failed, the slot table: a state uses `while` only
+Requirement R-9
+    pattern    state
+    system     service
+    obligation shall
+    while      something is so
+    when       something happens
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2
+
+# rule-failed, the slot table: a complex requirement needs at least two slots
+Requirement R-10
+    pattern    complex
+    system     service
+    obligation shall
+    when       something happens
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-2
+
+# rule-failed, referenced by: an approved requirement needs a scenario or a waiver
+Requirement R-11
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    response   do something.
+    status     approved
+    uses       service
+    serves     O-3
+
+# rule-failed, the gate: an approved requirement serves adopted outcomes only (O-2 is proposed)
+Requirement R-3
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    response   do something.
+    status     approved
+    uses       service
+    serves     O-2
+    serves     O-3
+    serves     O-5
+    waiver     SAMPLE: a waiver text D
+
+# rule-failed, ownership: an adopted outcome needs an `adopted_by` line
+Outcome O-3
+    why        SAMPLE: a stated outcome C
+    standing   adopted
+    written_by human
+
+# rule-failed, ownership: a proposed outcome has no `adopted_by` line
+Outcome O-4
+    why        SAMPLE: a stated outcome D
+    standing   proposed
+    written_by agent
+    adopted_by u-1
+
+# rule-failed, the placeholder lint: an adopted outcome has no placeholder in its why
+Outcome O-5
+    why        TODO(someone): the why in your words
+    standing   adopted
+    written_by human
+    adopted_by u-1
+
+rank Outcome
+    1  O-3 O-5 O-6
+
+# missing-field: a scenario that verifies nothing is an orphan
+Scenario S-1
+    when       Placeholder text.
+    then       Placeholder text.
+
+# no fault: an adopted outcome that no requirement serves passes check; `veral lint` reports it
+Outcome O-6
+    why        SAMPLE: a stated outcome F
+    standing   adopted
+    written_by human
+    adopted_by u-1

@@ -1,0 +1,81 @@
+# A valid file: all six EARS patterns, an approved requirement that a scenario verifies, and one that is waived.
+Term term-a
+    word       placeholder system
+    kind       thing
+    meaning    Placeholder meaning A.
+
+Scenario S-1
+    verifies   R-2
+    given      Placeholder precondition A.
+    given      Placeholder precondition B.
+    when       Placeholder trigger A.
+    then       Placeholder outcome A.
+    then       Placeholder outcome B.
+
+Scenario S-2
+    verifies   R-2
+    verifies   R-6
+    when       Placeholder trigger B.
+    then       Placeholder outcome C.
+
+Requirement R-1
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response A.
+    status     draft
+    uses       term-a
+
+Requirement R-2
+    title      Placeholder title A
+    pattern    event
+    system     term-a
+    obligation shall
+    when       Placeholder trigger C
+    response   Placeholder response B.
+    status     approved
+    owner      Placeholder owner A
+    approved_by  Placeholder approver A
+    approved_at  Placeholder date A
+    uses       term-a
+
+Requirement R-3
+    pattern    state
+    system     term-a
+    obligation should
+    while      Placeholder state A
+    response   Placeholder response C.
+    status     approved
+    uses       term-a
+    waiver     Placeholder waiver A.
+
+Requirement R-4
+    pattern    unwanted
+    system     term-a
+    obligation shall
+    if         Placeholder condition A
+    response   Placeholder response D.
+    status     draft
+    uses       term-a
+
+Requirement R-5
+    pattern    optional
+    system     term-a
+    obligation may
+    where      Placeholder feature A
+    response   Placeholder response E.
+    status     retired
+    uses       term-a
+    source     Placeholder source A.
+
+Requirement R-6
+    pattern    complex
+    system     term-a
+    obligation shall
+    when       Placeholder trigger D
+    while      Placeholder state B
+    if         Placeholder condition B
+    where      Placeholder feature B
+    response   Placeholder response F.
+    status     draft
+    uses       term-a

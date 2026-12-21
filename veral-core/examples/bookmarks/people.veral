@@ -1,0 +1,8 @@
+# The people of the bookmarks example. A Person is the only kind of name that may adopt an outcome (`adopted_by`).
+# The role texts are placeholders: this file is a template, so nobody is named here.
+
+Person u-1
+    role       TODO(someone): the role of this person
+
+Person u-2
+    role       TODO(someone): the role of this person

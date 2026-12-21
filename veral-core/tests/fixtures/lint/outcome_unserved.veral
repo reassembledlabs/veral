@@ -1,0 +1,14 @@
+Outcome O-1
+    standing   adopted
+Outcome O-2
+    standing   adopted
+Outcome O-3
+    standing   proposed
+Requirement R-1
+    system     thing
+    obligation shall
+    when       placeholder event A happens
+    response   placeholder response A.
+    status     approved
+    source     Placeholder source A
+    serves     O-1

@@ -1,0 +1,26 @@
+# The lint schema where `Outcome` has no `standing` field (but `Requirement` has `serves`): lint must not look at outcomes. Placeholder words only.
+enum Status: draft | approved | retired
+enum Obligation: shall | should | may
+
+class Term
+    id          identifier
+    word        text
+
+class Outcome
+    id          identifier /O-[0-9]+/
+
+class Requirement
+    id           identifier /R-[0-9]+/
+    system       Term
+    obligation   Obligation
+    when?        text
+    response     text
+    status       Status
+    source?      text
+    serves*      Outcome
+
+class Scenario
+    id          identifier /S-[0-9]+/
+    verifies+   Requirement
+    when        text
+    then+       text

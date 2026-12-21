@@ -1,0 +1,2901 @@
+# The binder (`veral-verify`) of the Veral toolchain, in Veral. Draft: every Requirement is draft.
+
+# ---- the glossary ----
+
+Term binder
+    word       binder
+    kind       thing
+    meaning    The verification engine (`veral-verify`), which decides whether each scenario of a spec has a bound test.
+
+Term root
+    word       root
+    kind       thing
+    meaning    A tree of tests in one language that the binder checks against one spec, declared in the binder's config.
+
+Term scenario-folder
+    word       scenario folder
+    kind       thing
+    meaning    The folder of a root that holds one scenario file for each scenario.
+
+Term scenario-file
+    word       scenario file
+    kind       thing
+    meaning    The one test file of a root that claims one scenario.
+
+Term header
+    word       header
+    kind       thing
+    meaning    The first line of a scenario file. It names the spec and the scenario that the file claims.
+
+Term claim
+    word       claim
+    kind       relation
+    meaning    The link by which a scenario file names one scenario.
+
+Term claimed-test
+    word       claimed test
+    kind       thing
+    meaning    A test that sits in a scenario file and so claims the scenario of that file.
+
+Term test-id
+    word       test id
+    kind       thing
+    meaning    The identifier that a test runner reports for one test.
+
+Term segment
+    word       segment
+    kind       thing
+    meaning    The scenario token as one whole part of a test id.
+
+Term test-command
+    word       test command
+    kind       action
+    meaning    The command of a job that runs the tests of a root.
+
+Term run
+    word       run
+    kind       event
+    meaning    One execution of a test command under the binder.
+
+Term run-record
+    word       run record
+    kind       thing
+    meaning    The file the binder writes after a run: run id, tree fingerprint, child exit code and the neutral outcomes of the tests.
+
+Term run-id
+    word       run id
+    kind       thing
+    meaning    The name of one run. The run command takes it from its run id option, or the binder makes one.
+
+Term approval-reference
+    word       approval reference
+    kind       thing
+    meaning    One word that points at the approval of a change to a requirement, such as a ticket or a review link.
+
+Term record-folder
+    word       record folder
+    kind       thing
+    meaning    The folder in which the binder writes its run records. It lies outside every tree fingerprint.
+
+Term job-tag
+    word       job tag
+    kind       thing
+    meaning    The name of the job that held a run.
+
+Term run-log
+    word       run log
+    kind       thing
+    meaning    The log that the test runner keeps for one of its jobs. Its header holds the job id.
+
+Term tree-fingerprint
+    word       tree fingerprint
+    kind       thing
+    meaning    The hash of the sorted pairs of relative path and file hash over the declared tree paths of a root, minus its ignored paths, its result paths and the record folder.
+
+Term result-path
+    word       result path
+    kind       thing
+    meaning    A path that a root declares for the result files of its test command.
+
+Term harness
+    word       harness
+    kind       thing
+    meaning    Every test-source file of a root except its scenario files, plus its build files, its runner configuration and the binder's config.
+
+Term sources
+    word       sources
+    kind       thing
+    meaning    The paths of a root that hold its test-source files, as the root declares them in the binder's config.
+
+Term config
+    word       config
+    kind       thing
+    meaning    The file in which the binder declares its roots and specs. It is read only through veral emit, so each Root and Spec item has a hash.
+
+Term spec-json
+    word       spec.json
+    kind       thing
+    meaning    The compiled form of a spec, as veral emit writes it. It carries format, hash_scheme and the item hashes.
+
+Term lock
+    word       lock
+    kind       thing
+    meaning    The file, one per root, with one row for each accepted scenario. Who writes it is the rule of the Term acceptance.
+
+Term lock-row
+    word       lock row
+    kind       thing
+    meaning    The line of a lock for one scenario, written at acceptance. It holds only what verify compares.
+
+Term event-file
+    word       event file
+    kind       thing
+    meaning    The append-only file beside a lock. It holds one acceptance event for each acceptance, and nothing is removed from it.
+
+Term acceptance-event
+    word       acceptance event
+    kind       thing
+    meaning    The line that accept appends to the event file for one acceptance. It holds a kind, a key and a claim; the claim holds the subject, the inputs and the evidence kind. The line also carries the record digests, the run id of each record, the red kind, accepted_by, the approval reference where R-60 applies and the red commit id.
+
+Term pin
+    word       pin
+    kind       thing
+    meaning    The first 12 hex digits of the hash of an item.
+
+Term acceptance
+    word       acceptance
+    kind       event
+    meaning    The act by which a scenario's current files and run are written into the lock. The binder records the name that the accept is given and checks no role. This is the one place that states the rule.
+
+Term approval-record
+    word       approval record
+    kind       thing
+    meaning    The record of one approval, with the fields of, pin, by and at: a Requirement, its pin, a Person and a time. It is not a field of the Requirement.
+
+Term verify
+    word       verify
+    kind       action
+    meaning    The command that reads run records and the lock and writes the verdict.
+
+Term verdict
+    word       verdict
+    kind       thing
+    meaning    The file that verify writes. It holds the verdict lines.
+
+Term verdict-line
+    word       verdict line
+    kind       thing
+    meaning    One line of the verdict, for one requirement or for one pair of scenario and root.
+
+Term bound
+    word       bound
+    kind       state
+    meaning    The state of a scenario in a root when the facts of its claim hold on this tree, its lock row matches and its evidence kind meets the evidence floor.
+
+Term hole
+    word       hole
+    kind       state
+    meaning    Any state of a scenario, other than bound or waived, that verifies an approved requirement. A scenario with the hole reason weak is not bound. A waiver ends a hole only once it is accepted. It carries one hole reason, the first that applies in the fixed order, and the full list of the reasons that apply.
+
+Term hole-reason
+    word       hole reason
+    kind       state
+    meaning    One of, in this fixed order: no-file, unaccepted, stub, stale-scenario, stale-requirement, judge-changed, harness-changed, failing, skipped, not-run, undecided, unproven, weak. A reader tolerates a value that it does not know.
+
+Term orphan
+    word       orphan
+    kind       state
+    meaning    A file or a result segment that claims an unknown id, a lock row whose file is gone, or a segment outside the scenario folder.
+
+Term duplicate
+    word       duplicate
+    kind       state
+    meaning    Two scenario files in one root that claim one scenario, or one test id that appears twice.
+
+Term skip
+    word       skip
+    kind       state
+    meaning    A test that a runner reports with a skip reason. It is never a pass.
+
+Term skip-reason
+    word       skip reason
+    kind       state
+    meaning    One of: runner-skip, ignored, disabled, filtered, expected-to-fail. A reader tolerates a value that it does not know.
+
+Term waived
+    word       waived
+    kind       state
+    meaning    The state of a requirement or a scenario whose requirement has an accepted waiver. It is never bound.
+
+Term strict-mode
+    word       strict mode
+    kind       state
+    meaning    The mode in which any hole, orphan or duplicate makes verify exit with code 1.
+
+Term non-strict-mode
+    word       non-strict mode
+    kind       state
+    meaning    The mode in which holes are counted and printed and do not by themselves change the exit code.
+
+Term exit-code
+    word       exit code
+    kind       thing
+    meaning    The number with which a binder command ends. Each mode has one table of them.
+
+Term red-run
+    word       red run
+    kind       event
+    meaning    A run in which the tests of a scenario are expected to fail before the code exists.
+
+Term red-commit
+    word       red commit
+    kind       thing
+    meaning    The commit that an implementer names in a submission: the code compiles and each claimed test fails by assertion. The binder treats its id as an opaque locator.
+
+Term temporary-checkout
+    word       temporary checkout
+    kind       thing
+    meaning    The temporary checkout of the red commit that the verifier role makes under a dedicated folder, runs only through the test runner, and removes after the run.
+
+Term red-kind
+    word       red kind
+    kind       state
+    meaning    One of: tdd, demo, mutant, none. A scenario has one. Nothing is built for mutant before slice 5. A reader tolerates a value that it does not know.
+
+Term evidence-kind
+    word       evidence kind
+    kind       state
+    meaning    One of the five kinds of the evidence log, from the weakest to the strongest: authority, declared link, executed examples, bounded check, proof. It is not a red kind.
+
+Term failure-kind
+    word       failure kind
+    kind       state
+    meaning    One of: assert, other. The adapter reports it for each failed test.
+
+Term origin
+    word       origin
+    kind       state
+    meaning    One of: new, existing. A root declares it.
+
+Term adapter
+    word       adapter
+    kind       thing
+    meaning    The part of the binder that knows one language: its scenario files, its result files and its failure kinds.
+
+Term implements
+    word       implements
+    kind       relation
+    meaning    A declared link from a Requirement to a function of the code that carries it out. It is its own record, with the Requirement, the root and the function as text, and never a field of the Requirement.
+
+Term function-enumerator
+    word       function enumerator
+    kind       thing
+    meaning    The part of an adapter that lists the functions found in a root's code.
+
+Term reviewer-role
+    word       reviewer role
+    kind       thing
+    meaning    A role that reviews and is not the implementer of the change it reviews. Its name is self-declared.
+
+Term implementer-role
+    word       implementer role
+    kind       thing
+    meaning    The role that writes the change under review.
+
+Term maintainer-role
+    word       maintainer role
+    kind       thing
+    meaning    The role of a project maintainer, or a runner working in that role.
+
+Term verifier-role
+    word       verifier role
+    kind       thing
+    meaning    The role that runs verification and writes the lock. It is the maintainer role.
+
+Term work-order-folder
+    word       work-order folder
+    kind       thing
+    meaning    The folder of a work order, in a separate repository outside the implementer's checkout.
+
+Term agent
+    word       agent
+    kind       thing
+    meaning    A model session that writes files.
+
+Term role
+    word       role
+    kind       thing
+    meaning    The named role in which a session or a person works. A role name is self-declared.
+
+Term tree
+    word       tree
+    kind       thing
+    meaning    The declared source and test paths of a root.
+
+Term stub
+    word       stub
+    kind       thing
+    meaning    A scenario file that the binder generates and that fails loudly. It carries a stub marker line until an implementer removes it.
+
+Term stubs-ids
+    word       stubs ids
+    kind       state
+    meaning    A setting of a spec: a stub copies only ids, and none of the lines of a scenario.
+
+Term evidence-floor
+    word       evidence floor
+    kind       state
+    meaning    The least evidence kind that a requirement accepts as proof. A requirement states at most one.
+
+Term extent
+    word       extent
+    kind       thing
+    meaning    The text in which a root states how far its evidence reaches, such as a count of seeds or of schedules. The binder prints it and never judges it.
+
+Term conditions
+    word       conditions
+    kind       thing
+    meaning    One named item that states the machine class, the load and the sample count under which a performance claim holds.
+
+Term measuring-root
+    word       measuring root
+    kind       thing
+    meaning    A root whose config names the conditions under which its tests measure.
+    broader    root
+
+Term partial-root
+    word       partial root
+    kind       thing
+    meaning    A root that its config declares to hold scenario files for only some scenarios of its spec.
+    broader    root
+
+# ---- the requirements ----
+
+Requirement R-1
+    title      A test claims only through its file
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   count a test as a claim on a scenario only through the scenario file of that scenario.
+    status     draft
+    uses       binder
+    uses       claim
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-2
+    title      Unclaimed tests are only counted
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   count each test that claims no scenario as a plain unit test.
+    status     draft
+    uses       binder
+    uses       claim
+    serves     O-1
+    source     the binder design
+
+Requirement R-3
+    title      A header must match its path
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the header of a scenario file disagrees with its path
+    response   report an orphan.
+    status     draft
+    uses       binder
+    uses       orphan
+    uses       header
+    serves     O-1
+    source     the binder design
+
+Requirement R-4
+    title      A stray segment is an orphan
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a test id has a segment outside the scenario folder
+    response   report an orphan.
+    status     draft
+    uses       binder
+    uses       orphan
+    uses       segment
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-5
+    title      Lock row: pin and hashes
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record the scenario pin and the hashes of its requirements, scenario file and harness.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       pin
+    uses       harness
+    serves     O-1
+    source     the binder design
+
+Requirement R-7
+    title      Lock row: test ids and red kind
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record its test ids (binary and full name) and its one red kind.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       test-id
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-8
+    title      Event: green run digest
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record the digest of its green run record in the acceptance event.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-9
+    title      Bound
+    pattern    state
+    system     binder
+    obligation shall
+    while      a scenario's lock row matches the tree and its recorded tests all pass unskipped
+    response   report it as bound.
+    status     draft
+    uses       binder
+    uses       bound
+    uses       lock-row
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-10
+    title      A missing id is not-run
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a recorded test id does not run
+    response   report the hole not-run.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-11
+    title      An extra id is judge-changed
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a test id under the segment is not in the lock row
+    response   report the hole judge-changed.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       segment
+    serves     O-1
+    source     the binder design
+
+Requirement R-12
+    title      Not bound is a hole
+    pattern    state
+    system     binder
+    obligation shall
+    while      an approved requirement has no accepted waiver
+    response   report each scenario that is not bound as a hole in its root.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       bound
+    serves     O-1
+    source     the binder design
+
+Requirement R-13
+    title      The first reason
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   give each hole the first of its hole reasons in the fixed order.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-15
+    title      Draft scenarios never gate
+    pattern    state
+    system     binder
+    obligation shall
+    while      a requirement has status draft
+    response   report its scenarios without counting them in the exit code.
+    status     draft
+    uses       binder
+    uses       exit-code
+    uses       verdict-line
+    serves     O-1
+    source     the binder design
+
+Requirement R-16
+    title      A skip is never a pass
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a test under a segment has a skip reason
+    response   count it as a skip and never as a pass.
+    status     draft
+    uses       binder
+    uses       skip
+    uses       skip-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-17
+    title      Skip reasons are a fixed list
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   give each skip one skip reason from the fixed list.
+    status     draft
+    uses       binder
+    uses       skip
+    uses       skip-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-18
+    title      A parameterised test with no case is not-run
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a parameterised test executes zero cases
+    response   report the hole not-run.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-19
+    title      A retry is undecided
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a result shows a retry
+    response   report the hole undecided.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-20
+    title      No reruns
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   not rerun a test.
+    status     draft
+    uses       binder
+    uses       run
+    serves     O-1
+    source     the binder design
+
+Requirement R-21
+    title      One run proves little
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   print beside each verdict that one clean run does not show a test to be stable.
+    status     draft
+    uses       binder
+    uses       verdict
+    uses       run
+    serves     O-1
+    source     the binder design
+
+Requirement R-22
+    title      A waiver is waived
+    pattern    state
+    system     binder
+    obligation shall
+    while      a requirement has a waiver
+    response   report the requirement and its scenarios as waived and never as bound.
+    status     draft
+    uses       binder
+    uses       waived
+    uses       bound
+    serves     O-1
+    source     the binder design
+
+Requirement R-23
+    title      A late waiver is stale-requirement
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a person adds a waiver to an approved requirement
+    response   report the hole stale-requirement for its scenarios.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       waived
+    serves     O-1
+    source     the binder design
+
+Requirement R-24
+    title      Two files, one scenario
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         two scenario files of one root claim one scenario
+    response   report a duplicate.
+    status     draft
+    uses       binder
+    uses       duplicate
+    serves     O-1
+    source     the binder design
+
+Requirement R-25
+    title      One test id twice
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         one test id appears twice
+    response   report a duplicate.
+    status     draft
+    uses       binder
+    uses       duplicate
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-26
+    title      One verdict for both modes
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write the same verdict in strict and in non-strict mode.
+    status     draft
+    uses       binder
+    uses       verdict
+    uses       strict-mode
+    uses       non-strict-mode
+    serves     O-1
+    source     the binder design
+
+Requirement R-27
+    title      Strict exit 1
+    pattern    complex
+    system     binder
+    obligation shall
+    when       it finds a hole, an orphan or a duplicate
+    while      it runs in strict mode
+    response   exit with code 1.
+    status     draft
+    uses       binder
+    uses       strict-mode
+    uses       exit-code
+    uses       hole
+    uses       orphan
+    uses       duplicate
+    serves     O-1
+    source     the binder design
+
+Requirement R-28
+    title      Non-strict exit 0 on holes
+    pattern    complex
+    system     binder
+    obligation shall
+    when       it finds no orphan and no duplicate
+    while      it runs in non-strict mode
+    response   exit with code 0 and print the counts.
+    status     draft
+    uses       binder
+    uses       non-strict-mode
+    uses       exit-code
+    uses       hole
+    serves     O-1
+    source     the binder design
+
+Requirement R-29
+    title      Non-strict orphan or duplicate exits 1
+    pattern    complex
+    system     binder
+    obligation shall
+    when       it finds an orphan or a duplicate
+    while      it runs in non-strict mode
+    response   exit with code 1.
+    status     draft
+    uses       binder
+    uses       non-strict-mode
+    uses       exit-code
+    uses       orphan
+    uses       duplicate
+    serves     O-1
+    source     the binder design
+
+Requirement R-30
+    title      Strict exit 2 on an invalid run
+    pattern    complex
+    system     binder
+    obligation shall
+    when       a run is invalid
+    while      it runs in strict mode
+    response   exit with code 2, whatever else it finds.
+    status     draft
+    uses       binder
+    uses       run
+    uses       exit-code
+    serves     O-1
+    source     the binder design
+
+Requirement R-31
+    title      Nothing to check exit 2
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the spec of a root holds no requirement
+    response   exit with code 2.
+    status     draft
+    uses       binder
+    uses       exit-code
+    serves     O-1
+    source     the binder design
+
+Requirement R-33
+    title      A line per requirement and per pair
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   print one verdict line for each requirement and one for each pair of scenario and root.
+    status     draft
+    uses       binder
+    uses       verdict-line
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-36
+    title      Red kinds on the line
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   show on each requirement's verdict line, as red, the number of its scenarios of each red kind.
+    status     draft
+    uses       binder
+    uses       verdict-line
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-37
+    title      A run has an id
+    pattern    event
+    system     binder
+    obligation shall
+    when       a run is given no run id
+    response   make one from the time and its process id.
+    status     draft
+    uses       binder
+    uses       run
+    uses       run-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-38
+    title      Clear old results first
+    pattern    event
+    system     binder
+    obligation shall
+    when       a run starts
+    response   delete the declared result paths before it starts the test command.
+    status     draft
+    uses       binder
+    uses       run
+    uses       test-command
+    serves     O-1
+    source     the binder design
+
+Requirement R-39
+    title      Fingerprint at the start and the end
+    pattern    event
+    system     binder
+    obligation shall
+    when       a run starts or ends
+    response   take the tree fingerprint of the root.
+    status     draft
+    uses       binder
+    uses       tree-fingerprint
+    serves     O-1
+    source     the binder design
+
+Requirement R-41
+    title      One run record
+    pattern    event
+    system     binder
+    obligation shall
+    when       a run ends
+    response   write one run record into the record folder.
+    status     draft
+    uses       binder
+    uses       run-record
+    uses       record-folder
+    serves     O-1
+    source     the binder design
+
+Requirement R-42
+    title      A moved tree is invalid
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the two tree fingerprints of a run differ
+    response   mark the run invalid.
+    status     draft
+    uses       binder
+    uses       tree-fingerprint
+    uses       run
+    serves     O-1
+    source     the binder design
+
+Requirement R-43
+    title      A missing result file is invalid
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a declared result file is missing after a run
+    response   mark the run invalid.
+    status     draft
+    uses       binder
+    uses       run
+    serves     O-1
+    source     the binder design
+
+Requirement R-44
+    title      No claimed test is invalid
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a run holds no claimed test
+    response   mark the run invalid.
+    status     draft
+    uses       binder
+    uses       run
+    uses       claimed-test
+    serves     O-1
+    source     the binder design
+
+Requirement R-45
+    title      An unclaimed failure is not an invalid run
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         unclaimed tests alone fail and the test command exits non-zero
+    response   judge the run by claimed tests and list the failures.
+    status     draft
+    uses       binder
+    uses       run
+    uses       claimed-test
+    uses       test-command
+    serves     O-1
+    source     the binder design
+
+Requirement R-46
+    title      Run records only
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   read results only from run records, never from a result file or from a hand-written input.
+    status     draft
+    uses       binder
+    uses       verify
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-48
+    title      Keep every run record
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   keep every run record.
+    status     draft
+    uses       binder
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-49
+    title      Match the run to its log
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the job tag of a run record matches no job id in a run log header
+    response   mark the run invalid.
+    status     draft
+    uses       binder
+    uses       run-record
+    uses       job-tag
+    uses       run-log
+    serves     O-1
+    source     the binder design
+
+Requirement R-50
+    title      Copy the lock into the work order
+    pattern    event
+    system     maintainer-role
+    obligation shall
+    when       a work order is issued
+    response   copy the full lock of each root into the work-order folder.
+    status     draft
+    uses       maintainer-role
+    uses       lock
+    uses       work-order-folder
+    serves     O-1
+    source     the binder design
+
+Requirement R-51
+    title      Compare the lock to its copy
+    pattern    event
+    system     binder
+    obligation shall
+    when       the gate runs
+    response   compare each lock row with the copy in the work-order folder and print each row that differs.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       work-order-folder
+    serves     O-1
+    source     the binder design
+
+Requirement R-52
+    title      A wide harness
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   take every file under the sources of a root, except its scenario files, as the harness.
+    status     draft
+    uses       binder
+    uses       harness
+    uses       sources
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-53
+    title      A changed harness
+    pattern    event
+    system     binder
+    obligation shall
+    when       the harness hash changes
+    response   report harness-changed for every scenario of the root.
+    status     draft
+    uses       binder
+    uses       harness
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-54
+    title      A changed test file
+    pattern    event
+    system     binder
+    obligation shall
+    when       the hash of a scenario file differs from its lock row
+    response   report the hole judge-changed.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-55
+    title      A changed scenario
+    pattern    event
+    system     binder
+    obligation shall
+    when       the pin of a scenario differs from its lock row
+    response   report the hole stale-scenario.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       pin
+    serves     O-1
+    source     the binder design
+
+Requirement R-56
+    title      A changed requirement
+    pattern    event
+    system     binder
+    obligation shall
+    when       the hash of a requirement differs from its lock row
+    response   report the hole stale-requirement.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-57
+    title      Reviewer approves test changes
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write a changed scenario file or a changed harness into the lock only after a reviewer role approves it.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       harness
+    uses       reviewer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-58
+    title      The implementer does not accept
+    pattern    ubiquitous
+    system     implementer-role
+    obligation shall
+    response   not accept a changed scenario file or a changed harness.
+    status     draft
+    uses       implementer-role
+    uses       acceptance
+    serves     O-1
+    source     the binder design
+
+Requirement R-59
+    title      Only the maintainer accepts scenario text
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   accept a changed scenario text only from the maintainer role.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       pin
+    uses       maintainer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-60
+    title      An approval reference for a requirement
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   accept a changed requirement or a new waiver only with an approval reference of one word.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       approval-reference
+    serves     O-1
+    source     the binder design
+
+Requirement R-61
+    title      Maintainer accepts a back-fill
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   accept a scenario whose red kind is none only from the maintainer role.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       red-kind
+    uses       maintainer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-62
+    title      A harness approval prints its reach
+    pattern    event
+    system     binder
+    obligation shall
+    when       a reviewer role approves a changed harness
+    response   print the count of scenarios that the new harness affects.
+    status     draft
+    uses       binder
+    uses       harness
+    uses       reviewer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-63
+    title      Red per test, for tdd
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario as tdd
+    response   require a red run of the current file in which every test fails.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       red-run
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-64
+    title      Only an assertion is red
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   count a failure as red only when its failure kind is assert.
+    status     draft
+    uses       binder
+    uses       red-run
+    uses       failure-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-65
+    title      A compile failure is not red
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the whole target fails to compile
+    response   record no red run.
+    status     draft
+    uses       binder
+    uses       red-run
+    serves     O-1
+    source     the binder design
+
+Requirement R-67
+    title      A new test drops tdd
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario file changes after its red run
+    response   withhold the red kind tdd from the scenario.
+    status     draft
+    uses       binder
+    uses       red-kind
+    uses       red-run
+    serves     O-1
+    source     the binder design
+
+Requirement R-68
+    title      New roots need red
+    pattern    complex
+    system     binder
+    obligation shall
+    when       a test has red kind none
+    while      a root has origin new
+    response   report the hole unproven in both modes.
+    status     draft
+    uses       binder
+    uses       origin
+    uses       red-kind
+    uses       hole
+    serves     O-1
+    source     the binder design
+
+Requirement R-69
+    title      Back-filled tests are counted
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a root has origin existing
+    response   allow red kind none.
+    status     draft
+    uses       binder
+    uses       origin
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-70
+    title      Stubs fail loudly
+    pattern    event
+    system     binder
+    obligation shall
+    when       stubs runs for a scenario that has no scenario file
+    response   write a stub that fails loudly.
+    status     draft
+    uses       binder
+    uses       scenario-file
+    uses       stub
+    serves     O-1
+    source     the binder design
+
+Requirement R-71
+    title      Never overwrite
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   never overwrite an existing scenario file.
+    status     draft
+    uses       binder
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-72
+    title      Languages need an adapter
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a root names a language that has no adapter
+    response   report a fault in the config.
+    status     draft
+    uses       binder
+    uses       root
+    uses       adapter
+    serves     O-1
+    source     the binder design
+
+Requirement R-73
+    title      The function enumerator
+    pattern    ubiquitous
+    system     function-enumerator
+    obligation shall
+    response   list every function in the code of a root.
+    status     draft
+    uses       function-enumerator
+    uses       adapter
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-74
+    title      An implements link names a found function
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a declared implements link names a function that the function enumerator does not find
+    response   report a fault.
+    status     draft
+    uses       binder
+    uses       implements
+    uses       function-enumerator
+    serves     O-1
+    source     the binder design
+
+Requirement R-75
+    title      Verifier role re-runs red on the red commit
+    pattern    optional
+    system     verifier-role
+    obligation shall
+    where      a root has origin new
+    response   re-run red on the red commit in a temporary checkout using the test runner.
+    status     draft
+    uses       verifier-role
+    uses       red-run
+    uses       origin
+    uses       red-commit
+    uses       temporary-checkout
+    serves     O-1
+    source     the binder design
+
+Requirement R-77
+    title      Strict exit 0
+    pattern    complex
+    system     binder
+    obligation shall
+    when       it finds no hole, no orphan and no duplicate
+    while      it runs in strict mode
+    response   exit with code 0.
+    status     draft
+    uses       binder
+    uses       strict-mode
+    uses       exit-code
+    serves     O-1
+    source     the binder design
+
+Requirement R-78
+    title      Non-strict exit 2 on an invalid run
+    pattern    complex
+    system     binder
+    obligation shall
+    when       a run is invalid
+    while      it runs in non-strict mode
+    response   exit with code 2, whatever else it finds.
+    status     draft
+    uses       binder
+    uses       non-strict-mode
+    uses       exit-code
+    uses       run
+    serves     O-1
+    source     the binder design
+
+Requirement R-79
+    title      One red kind per scenario
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record the one red kind that the role names for the scenario.
+    status     draft
+    uses       binder
+    uses       red-kind
+    uses       acceptance
+    serves     O-1
+    source     the binder design
+
+Requirement R-80
+    title      Lock row: accepting role
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record the name of the accepting role as accepted_by.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       acceptance
+    uses       role
+    serves     O-1
+    source     the binder design
+
+Requirement R-81
+    title      A scenario with no file is a hole
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario has no scenario file
+    response   report the hole no-file.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-82
+    title      An unchanged stub is a hole
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario file holds the stub marker line
+    response   report the hole stub.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       stub
+    serves     O-1
+    source     the binder design
+
+Requirement R-83
+    title      A failing test is a hole
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a claimed test fails
+    response   report the hole failing.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       claimed-test
+    serves     O-1
+    source     the binder design
+
+Requirement R-84
+    title      A skipped test is a hole
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a claimed test is a skip
+    response   report the hole skipped.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       skip
+    serves     O-1
+    source     the binder design
+
+Requirement R-85
+    title      An unknown id is an orphan
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario file claims a scenario that the spec does not hold
+    response   report an orphan.
+    status     draft
+    uses       binder
+    uses       orphan
+    uses       claim
+    serves     O-1
+    source     the binder design
+
+Requirement R-86
+    title      A lock row without a file is an orphan
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a lock row names a scenario file that no longer exists
+    response   report an orphan.
+    status     draft
+    uses       binder
+    uses       orphan
+    uses       lock-row
+    serves     O-1
+    source     the binder design
+
+Requirement R-87
+    title      Stubs copy only ids
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a spec is marked stubs ids
+    response   copy no scenario line into a stub.
+    status     draft
+    uses       binder
+    uses       stub
+    uses       stubs-ids
+    serves     O-1
+    source     the binder design
+
+Requirement R-88
+    title      A stub comes with its harness line
+    pattern    event
+    system     binder
+    obligation shall
+    when       the binder writes a stub
+    response   write the harness line that includes the stub.
+    status     draft
+    uses       binder
+    uses       stub
+    uses       harness
+    serves     O-1
+    source     the binder design
+
+Requirement R-89
+    title      Author content is marked
+    pattern    ubiquitous
+    system     agent
+    obligation shall
+    response   mark each scenario line that stands for content an author would supply with SAMPLE: or TODO(someone):.
+    status     draft
+    uses       agent
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-90
+    title      The lock row holds only what verify compares
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write in each lock row only the pins, hashes, test ids, red kind and accepted_by.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       verify
+    serves     O-1
+    source     the binder design
+
+Requirement R-91
+    title      A run record holds no host or time
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write no timestamp, absolute path, host name, user name or commit id into a run record.
+    status     draft
+    uses       binder
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-92
+    title      One lock per root
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write one lock for each root, with one sorted line for each scenario.
+    status     draft
+    uses       binder
+    uses       lock
+    uses       lock-row
+    serves     O-1
+    source     the binder design
+
+Requirement R-93
+    title      A failing command with no failing test is invalid
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the test command exits non-zero while no test fails
+    response   mark the run invalid.
+    status     draft
+    uses       binder
+    uses       run
+    uses       test-command
+    serves     O-1
+    source     the binder design
+
+Requirement R-94
+    title      Build files and config join the harness
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   add the build files, the runner configuration and the config of a root to the harness.
+    status     draft
+    uses       binder
+    uses       harness
+    uses       config
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-95
+    title      Back-filled tests are counted
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a root has origin existing
+    response   count each test that has red kind none.
+    status     draft
+    uses       binder
+    uses       origin
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-96
+    title      An implementer's run never counts
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   not count a run record that the implementer role made toward a gate.
+    status     draft
+    uses       binder
+    uses       run-record
+    uses       implementer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-97
+    title      A harness acceptance clears the holes
+    pattern    event
+    system     binder
+    obligation shall
+    when       the verifier role accepts a changed harness
+    response   clear harness-changed for every scenario of the root.
+    status     draft
+    uses       binder
+    uses       harness
+    uses       hole-reason
+    uses       acceptance
+    uses       verifier-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-98
+    title      Cases roll up
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   report a parameterised test as passed only when all its cases pass.
+    status     draft
+    uses       binder
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-99
+    title      Event: red run digest
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario that has a red run
+    response   record its red run record digest in the acceptance event.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       run-record
+    uses       red-run
+    serves     O-1
+    source     the binder design
+
+Requirement R-117
+    title      Lock row: Term hashes
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record in its lock row the hash of each Term its requirements use, one hop.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       acceptance
+    serves     O-1
+    source     the binder design
+
+Requirement R-118
+    title      A changed Term is stale-requirement
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the hash of a Term that a requirement uses differs from its lock row
+    response   report the hole stale-requirement.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       lock-row
+    serves     O-1
+    source     the binder design
+
+Requirement R-119
+    title      A changed why flags for review, not as a hole
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         the why of an Outcome that a requirement serves changes
+    response   flag it for review as why-changed, with no hole.
+    status     draft
+    uses       binder
+    uses       hole
+    serves     O-1
+    source     the binder design
+
+Requirement R-120
+    title      Readers tolerate an unknown value
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   tolerate an unknown value in each closed list that it reads.
+    status     draft
+    uses       binder
+    uses       hole-reason
+    uses       skip-reason
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-121
+    title      evidence_kind is for the evidence log
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   use the name evidence_kind only for the five evidence kinds of the evidence log.
+    status     draft
+    uses       binder
+    uses       evidence-kind
+    uses       red-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-123
+    title      The implementer names the red commit
+    pattern    ubiquitous
+    system     implementer-role
+    obligation shall
+    response   name the red commit in its submission.
+    status     draft
+    uses       implementer-role
+    uses       red-commit
+    serves     O-1
+    source     the binder design
+
+Requirement R-124
+    title      The red commit id lives only in the event
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   record the red commit id in the acceptance event and require the red record's tree fingerprint to equal that commit's.
+    status     draft
+    uses       binder
+    uses       red-commit
+    uses       acceptance-event
+    serves     O-1
+    source     the binder design
+
+Requirement R-125
+    title      The gate checks ids and failure kinds
+    pattern    event
+    system     binder
+    obligation shall
+    when       the verifier role re-runs red
+    response   require the same claimed test ids, each failed with failure kind assert.
+    status     draft
+    uses       binder
+    uses       verifier-role
+    uses       red-run
+    uses       test-id
+    uses       failure-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-126
+    title      Only an accept writes the lock
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write a lock row only on an accept, from a green run record and, for red kind tdd, a red one.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       acceptance
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+Requirement R-128
+    title      A real file with no row is unaccepted
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario file exists and its lock row does not
+    response   report the hole unaccepted.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    uses       scenario-file
+    uses       lock-row
+    serves     O-1
+    source     the binder design
+
+Requirement R-129
+    title      The gate starts with no records
+    pattern    event
+    system     maintainer-role
+    obligation shall
+    when       the gate runs
+    response   start from an empty record folder.
+    status     draft
+    uses       maintainer-role
+    uses       record-folder
+    uses       verifier-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-130
+    title      Implements is its own record
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   keep each implements link in its own record of a Requirement, a root and a function, never in the Requirement.
+    status     draft
+    uses       binder
+    uses       implements
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-131
+    title      An approval is its own record
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   read each approval from its own record of a Requirement, its pin, a Person and a time, never from the Requirement.
+    status     draft
+    uses       binder
+    uses       approval-record
+    uses       pin
+    serves     O-1
+    source     the binder design
+
+Requirement R-132
+    title      A malformed approval record stops the binder
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         an approval record lacks one of its fields of, pin, by and at
+    response   exit with code 2.
+    status     draft
+    uses       binder
+    uses       approval-record
+    uses       exit-code
+    serves     O-1
+    source     the binder design
+
+Requirement R-133
+    title      Only records of this tree
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   read only run records whose tree fingerprint equals the tree fingerprint now.
+    status     draft
+    uses       binder
+    uses       run-record
+    uses       tree-fingerprint
+    uses       verify
+    serves     O-1
+    source     the binder design
+
+Requirement R-134
+    title      Records that disagree are undecided
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         run records of one fingerprint disagree on a claimed test
+    response   report the hole undecided.
+    status     draft
+    uses       binder
+    uses       run-record
+    uses       claimed-test
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-135
+    title      Outputs lie outside the fingerprint
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   leave the result paths and the record folder out of every tree fingerprint.
+    status     draft
+    uses       binder
+    uses       result-path
+    uses       record-folder
+    uses       tree-fingerprint
+    serves     O-1
+    source     the binder design
+
+Requirement R-136
+    title      Refuse results inside the tree
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a root declares result paths inside its tree and does not ignore them
+    response   refuse the config.
+    status     draft
+    uses       binder
+    uses       result-path
+    uses       config
+    uses       tree
+    serves     O-1
+    source     the binder design
+
+Requirement R-137
+    title      Print the ignore list
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   print the effective ignore list of each root as text output beside the verdict and not store it in the verdict file.
+    status     draft
+    uses       binder
+    uses       verdict
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-138
+    title      The config goes through veral emit
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   read its config only through veral emit.
+    status     draft
+    uses       binder
+    uses       config
+    serves     O-1
+    source     the binder design
+
+Requirement R-139
+    title      Lock row: config hashes
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   record the Root and Spec item hashes of the config in the lock row.
+    status     draft
+    uses       binder
+    uses       lock-row
+    uses       config
+    uses       acceptance
+    serves     O-1
+    source     the binder design
+
+Requirement R-140
+    title      A changed config is harness-changed
+    pattern    event
+    system     binder
+    obligation shall
+    when       a config item hash differs from its lock row
+    response   report harness-changed for every scenario of that root.
+    status     draft
+    uses       binder
+    uses       config
+    uses       lock-row
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-141
+    title      A config change needs the maintainer and a named person
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   accept a changed config only from the maintainer role, with a named person's word.
+    status     draft
+    uses       binder
+    uses       config
+    uses       acceptance
+    uses       maintainer-role
+    serves     O-1
+    source     the binder design
+
+Requirement R-142
+    title      The event first, then the lock row
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   append one event line to the event file beside the lock, then rewrite the lock row.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       event-file
+    uses       lock
+    uses       lock-row
+    serves     O-1
+    source     the binder design
+
+Requirement R-143
+    title      Event fields follow the evidence log
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   write each acceptance event with the fields kind, key, subject, inputs and claim, and the claim with property, evidence_kind, verdict and error_side.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       evidence-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-144
+    title      The verdict file holds only ids and hashes
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   hold in the verdict file only ids, hashes, state names and counts, and print every other text beside it.
+    status     draft
+    uses       binder
+    uses       verdict
+    serves     O-1
+    source     the binder design
+
+Requirement R-145
+    title      Refuse an unknown format or hash_scheme
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   refuse a spec.json whose format major or hash_scheme it does not know.
+    status     draft
+    uses       binder
+    uses       spec-json
+    serves     O-1
+    source     the binder design
+
+Requirement R-146
+    title      A minor number with the first new field
+    pattern    event
+    system     binder
+    obligation shall
+    when       a format of the binder gains its first added field
+    response   add an integer format_minor with that field.
+    status     draft
+    uses       binder
+    uses       spec-json
+    serves     O-1
+    source     the binder design
+
+Requirement R-147
+    title      No gate on a digest
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   not gate on the equality of a schema digest.
+    status     draft
+    uses       binder
+    uses       spec-json
+    serves     O-1
+    source     the binder design
+
+Requirement R-148
+    title      Check the shape of the input
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         an input of the binder lacks a class or a field that it reads by name
+    response   exit with code 2.
+    status     draft
+    uses       binder
+    uses       spec-json
+    uses       lock-row
+    uses       run-record
+    uses       config
+    uses       exit-code
+    serves     O-1
+    source     the binder design
+
+Requirement R-149
+    title      Stub tests are numbered
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a spec is marked stubs ids
+    response   name each test of a stub then_<n>, for the number of its then line.
+    status     draft
+    uses       binder
+    uses       stub
+    uses       stubs-ids
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-150
+    title      Accept refuses other names
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a spec is marked stubs ids
+    response   refuse to accept a scenario whose test names are not then_<n>.
+    status     draft
+    uses       binder
+    uses       acceptance
+    uses       stubs-ids
+    uses       test-id
+    serves     O-1
+    source     the binder design
+
+Requirement R-152
+    title      The temporary checkout sits under its dedicated folder
+    pattern    event
+    system     verifier-role
+    obligation shall
+    when       it re-runs red on the red commit
+    response   make the temporary checkout under its dedicated folder using the test runner.
+    status     draft
+    uses       verifier-role
+    uses       red-commit
+    uses       temporary-checkout
+    serves     O-1
+    source     the binder design
+
+Requirement R-153
+    title      The temporary folder of an accept is removed
+    pattern    event
+    system     binder
+    obligation shall
+    when       an accept that made a temporary folder ends
+    response   remove that folder and its checkout, and no other folder.
+    status     draft
+    uses       binder
+    uses       acceptance
+    serves     O-1
+    source     the binder design
+
+Requirement R-154
+    title      The full list of reasons
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   list beside the first reason every hole reason that applies to a hole, in the fixed order.
+    status     draft
+    uses       binder
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-156
+    title      The evidence kind of an acceptance
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   give the evidence_kind of an acceptance event one of the five evidence kinds.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       evidence-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-155
+    title      Gate on nothing else
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   gate on no field of spec.json other than format and hash_scheme.
+    status     draft
+    uses       binder
+    uses       spec-json
+    serves     O-1
+    source     the binder design
+
+Requirement R-158
+    title      An approval record may name the role that helped
+    pattern    optional
+    system     binder
+    obligation shall
+    where      an approval record carries the field assisted_by
+    response   read assisted_by as the role that helped, the person named in by still signing.
+    status     draft
+    uses       binder
+    uses       approval-record
+    uses       role
+    serves     O-1
+    source     the binder design
+
+Requirement R-159
+    title      A flag clears only on a new approval
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   clear a requirement's flag why changed since approval only when a named person approves it again, at its current pin.
+    status     draft
+    uses       binder
+    uses       approval-record
+    uses       pin
+    serves     O-1
+    source     the binder design
+
+Requirement R-200
+    title      A root declares its evidence kind
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   read the evidence kind and the extent of each root from the config, a kind being executed examples, bounded check or proof.
+    status     draft
+    uses       binder
+    uses       root
+    uses       config
+    uses       evidence-kind
+    uses       extent
+    serves     O-1
+    source     the binder design
+
+Requirement R-201
+    title      No declared kind is executed examples
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a root declares no evidence kind
+    response   take executed examples as the evidence kind of that root.
+    status     draft
+    uses       binder
+    uses       root
+    uses       evidence-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-202
+    title      The evidence kinds have one order
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   order the evidence kinds from the weakest to the strongest as authority, declared link, executed examples, bounded check, proof.
+    status     draft
+    uses       binder
+    uses       evidence-kind
+    serves     O-1
+    source     the binder design
+
+Requirement R-203
+    title      The event takes the kind of its root
+    pattern    event
+    system     binder
+    obligation shall
+    when       a role accepts a scenario
+    response   give the evidence_kind of the claim the evidence kind of the root.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       evidence-kind
+    uses       root
+    uses       role
+    serves     O-1
+    source     the binder design
+
+Requirement R-204
+    title      Evidence under the floor is weak
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario holds only in roots below its evidence floor
+    response   report the hole weak.
+    status     draft
+    uses       binder
+    uses       evidence-floor
+    uses       evidence-kind
+    uses       bound
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-205
+    title      Conditions need a measuring root
+    pattern    unwanted
+    system     binder
+    obligation shall
+    if         a scenario whose requirement names conditions is bound outside their measuring roots
+    response   report the hole weak.
+    status     draft
+    uses       binder
+    uses       conditions
+    uses       measuring-root
+    uses       bound
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-206
+    title      Print the kind and the extent
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   print beside each verdict line of a scenario and root pair the evidence kind and the extent of that root.
+    status     draft
+    uses       binder
+    uses       verdict-line
+    uses       evidence-kind
+    uses       extent
+    uses       root
+    serves     O-1
+    source     the binder design
+
+Requirement R-207
+    title      A partial root owes no file
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a root is a partial root
+    response   report no-file for a scenario only if no root holds a scenario file for it.
+    status     draft
+    uses       binder
+    uses       partial-root
+    uses       scenario-file
+    uses       hole
+    uses       hole-reason
+    serves     O-1
+    source     the binder design
+
+Requirement R-208
+    title      A partial root gets no stub
+    pattern    optional
+    system     binder
+    obligation shall
+    where      a root is a partial root
+    response   write no stub for a scenario that the root holds no file for.
+    status     draft
+    uses       binder
+    uses       partial-root
+    uses       stub
+    uses       scenario-file
+    serves     O-1
+    source     the binder design
+
+Requirement R-209
+    title      An acceptance event names its runs
+    pattern    ubiquitous
+    system     binder
+    obligation shall
+    response   put in each acceptance event the run id of each run record that the acceptance used, in the order of the digests.
+    status     draft
+    uses       binder
+    uses       acceptance-event
+    uses       run-id
+    uses       run-record
+    serves     O-1
+    source     the binder design
+
+# ---- the scenarios ----
+
+Scenario S-1
+    verifies   R-1
+    verifies   R-2
+    given      A root holds one scenario file and one test that is in no scenario file.
+    when       The binder reads the root.
+    then       Only the scenario file counts as a claim.
+    then       The other test is counted and claims nothing.
+
+Scenario S-2
+    verifies   R-3
+    verifies   R-4
+    verifies   R-85
+    verifies   R-86
+    given      A scenario file has a header that names another scenario than its path does.
+    given      A test id has a segment outside the scenario folder.
+    given      A scenario file claims a scenario that the spec does not hold.
+    given      A lock row names a scenario file that is gone.
+    when       The binder reads the root.
+    then       It reports an orphan for the header.
+    then       It reports an orphan for the stray segment.
+    then       It reports an orphan for the unknown id.
+    then       It reports an orphan for the lock row.
+
+Scenario S-3
+    verifies   R-5
+    verifies   R-7
+    verifies   R-8
+    verifies   R-80
+    verifies   R-99
+    given      A scenario has a scenario file, a red run record and a green run record.
+    when       The verifier role accepts the scenario.
+    then       The lock row holds the pin and the hashes.
+    then       The lock row holds the exact test ids and one red kind.
+    then       The acceptance event holds the digest of the green run record and of the red run record.
+    then       The lock row names the accepting role as accepted_by.
+
+Scenario S-4
+    verifies   R-9
+    verifies   R-12
+    verifies   R-13
+    verifies   R-154
+    given      A scenario verifies an approved requirement that has no accepted waiver.
+    given      Its lock row matches the tree and its recorded tests passed.
+    when       The binder verifies the root.
+    then       The scenario is bound.
+    then       After a change to its test file and its requirement the scenario is a hole.
+    then       The hole carries its first reason in the fixed order and the full list of reasons.
+
+Scenario S-5
+    verifies   R-10
+    verifies   R-11
+    verifies   R-18
+    verifies   R-98
+    given      A lock row records two test ids.
+    given      One recorded test did not run, and one unrecorded test id sits under the segment.
+    given      A parameterised test ran zero cases.
+    given      Another parameterised test ran all its cases and one failed.
+    when       The binder verifies the root.
+    then       It reports not-run for the missing id.
+    then       It reports judge-changed for the extra id.
+    then       It reports not-run for the parameterised test with no case.
+    then       It reports the other parameterised test as not passed.
+
+Scenario S-6
+    verifies   R-12
+    given      A scenario passes in one root and fails in another.
+    when       The binder verifies both roots.
+    then       The scenario is bound in the first root.
+    then       The scenario is a hole in the second root.
+
+Scenario S-7
+    verifies   R-15
+    given      A requirement has status draft and its scenario fails.
+    when       The binder verifies the root.
+    then       The verdict lists the scenario.
+    then       The exit code does not count it.
+
+Scenario S-8
+    verifies   R-16
+    verifies   R-17
+    verifies   R-84
+    given      A test under a segment is disabled by its runner.
+    when       The binder reads the results.
+    then       It counts the test as a skip.
+    then       It gives the skip a reason from the fixed list.
+    then       It reports the hole skipped.
+
+Scenario S-9
+    verifies   R-19
+    verifies   R-20
+    verifies   R-21
+    given      A result shows that a test passed on a retry.
+    when       The binder verifies the root.
+    then       It reports undecided.
+    then       It starts no second run.
+    then       The binder prints beside the verdict that one clean run does not show stability.
+
+Scenario S-10
+    verifies   R-22
+    verifies   R-23
+    given      A requirement has a waiver that its lock row holds.
+    given      A second requirement has a waiver that was added after its approval.
+    when       The binder verifies the root.
+    then       The first requirement and its scenarios are waived and never bound.
+    then       The scenarios of the second requirement are the hole stale-requirement until the waiver is accepted.
+
+Scenario S-11
+    verifies   R-24
+    verifies   R-25
+    given      Two scenario files claim one scenario, and one test id appears twice.
+    when       The binder reads the root.
+    then       It reports a duplicate for each.
+
+Scenario S-12
+    verifies   R-26
+    verifies   R-27
+    given      A root has one hole.
+    when       The binder verifies it in strict mode and then in non-strict mode.
+    then       The two verdicts are the same.
+    then       Strict mode exits with code 1.
+
+Scenario S-13
+    verifies   R-28
+    verifies   R-29
+    given      A root has holes and no orphan.
+    given      A second root has an orphan.
+    when       The binder verifies both in non-strict mode.
+    then       The first exits with code 0 after it prints the counts.
+    then       The second exits with code 1.
+
+Scenario S-14
+    verifies   R-30
+    verifies   R-78
+    verifies   R-31
+    given      A run is invalid in strict mode and again in non-strict mode.
+    given      A root has a hole and an invalid run.
+    given      A spec holds no requirement.
+    when       The binder ends each command.
+    then       Strict mode and non-strict mode each exit with code 2.
+    then       The invalid run exits with code 2 even when a hole exists.
+    then       The empty spec exits with code 2.
+
+Scenario S-15
+    verifies   R-33
+    verifies   R-36
+    verifies   R-121
+    given      A requirement has two scenarios in one root.
+    when       The binder writes the verdict.
+    then       The verdict has one line for the requirement.
+    then       It has one line for each scenario and root pair.
+    then       The requirement's line shows the count of each red kind under the name red.
+    then       The name evidence_kind appears only for the evidence log's five kinds.
+
+Scenario S-16
+    verifies   R-37
+    given      A run is started without a run id option.
+    when       The run ends.
+    then       The run record holds a run id made from the time and the process id.
+
+Scenario S-17
+    verifies   R-38
+    verifies   R-39
+    verifies   R-41
+    given      An old result file is on disk.
+    when       A run starts and ends.
+    then       The old result file is deleted before the test command starts.
+    then       The tree fingerprint is taken at the start and at the end.
+    then       One run record is written into the record folder.
+
+Scenario S-18
+    verifies   R-42
+    verifies   R-43
+    verifies   R-44
+    given      The tree changes during a run.
+    given      A declared result file is missing.
+    given      A run holds no claimed test.
+    when       The binder reads each run.
+    then       It marks each run invalid.
+
+Scenario S-19
+    verifies   R-45
+    given      One unclaimed test fails and every claimed test passes.
+    when       The binder reads the run.
+    then       The run is valid.
+    then       The binder judges the run by its claimed tests alone and lists the failure.
+
+Scenario S-20
+    verifies   R-46
+    verifies   R-48
+    given      A person writes a results file by hand.
+    given      Two run records exist and no lock row cites either.
+    when       The binder verifies the root.
+    then       It reads no result from that file.
+    then       It keeps both run records.
+
+Scenario S-21
+    verifies   R-49
+    given      A run record names a job tag that no run log header holds.
+    when       The binder verifies the root.
+    then       The run is invalid.
+
+Scenario S-22
+    verifies   R-50
+    verifies   R-51
+    given      A work order is issued and an implementer later changes a lock row.
+    when       The gate runs.
+    then       The work-order folder holds a full copy of the lock.
+    then       The binder prints the changed row.
+
+Scenario S-23
+    verifies   R-52
+    verifies   R-53
+    verifies   R-94
+    given      A test-source file outside the scenario files changes.
+    given      A build file of the root changes.
+    given      The config of the root changes.
+    when       The binder verifies the root.
+    then       The test-source file is part of the harness.
+    then       The build file and the config are part of the harness.
+    then       Every scenario of the root is harness-changed.
+
+Scenario S-24
+    verifies   R-54
+    verifies   R-55
+    verifies   R-56
+    given      A test file, a scenario text and a requirement each differ from the lock row.
+    when       The binder verifies the root.
+    then       It reports judge-changed, stale-scenario and stale-requirement.
+
+Scenario S-25
+    verifies   R-57
+    verifies   R-58
+    verifies   R-62
+    verifies   R-97
+    given      A test file and the harness have changed.
+    when       A reviewer role and then the implementer role try to approve them, and the verifier role accepts.
+    then       The reviewer role approves them and the binder prints the count of scenarios that the new harness affects.
+    then       The implementer role does not accept them.
+    then       The verifier role's acceptance clears harness-changed for every scenario of the root.
+
+Scenario S-26
+    verifies   R-59
+    verifies   R-60
+    verifies   R-61
+    given      A scenario text, a requirement and a back-filled scenario have changed.
+    when       The maintainer role accepts them.
+    then       It accepts the scenario text.
+    then       It records the approval reference for the changed requirement.
+    then       It accepts the back-filled scenario.
+
+Scenario S-27
+    verifies   R-63
+    verifies   R-64
+    verifies   R-65
+    verifies   R-79
+    given      A scenario has two tests, one fails an assertion and one fails with an unimplemented stub.
+    given      A second target does not compile.
+    given      A third scenario has a test that passes in its red run.
+    given      A role names the red kind demo for a fourth scenario.
+    when       A role accepts the first scenario.
+    then       The binder counts only the assertion failure as red.
+    then       The binder records no red run for the target that does not compile.
+    then       The binder refuses to accept the third scenario with red kind tdd.
+    then       The binder records the one red kind demo for the fourth scenario.
+
+Scenario S-28
+    verifies   R-67
+    given      A test is added to a scenario file after its red run.
+    when       A role accepts the scenario.
+    then       The scenario does not get the red kind tdd.
+
+Scenario S-29
+    verifies   R-68
+    verifies   R-69
+    verifies   R-95
+    given      One root has origin new and a test with red kind none.
+    given      Another root has origin existing and such a test.
+    when       The binder verifies both in strict mode.
+    then       The first reports unproven in strict and in non-strict mode.
+    then       The second allows red kind none and counts the test.
+
+Scenario S-30
+    verifies   R-70
+    verifies   R-71
+    verifies   R-88
+    given      A scenario has no scenario file and another has one.
+    when       A person runs stubs.
+    then       A failing stub and its harness line are written for the first.
+    then       The existing file is not overwritten.
+
+Scenario S-31
+    verifies   R-72
+    verifies   R-73
+    verifies   R-74
+    given      A root names a language with no adapter.
+    given      An implements link names a function that the function enumerator does not list.
+    given      A root's code holds two functions.
+    when       The binder reads the config and the spec.
+    then       It reports a fault for the root.
+    then       It reports a fault for the link.
+    then       The function enumerator lists both functions.
+
+Scenario S-32
+    verifies   R-75
+    verifies   R-96
+    given      A root has origin new and a submission is ready.
+    given      An implementer role made a run record.
+    when       The verifier role makes the gate run.
+    then       It re-runs red for the root on the red commit in a temporary checkout using the test runner.
+    then       The binder does not count the implementer role's run record toward the gate.
+
+Scenario S-33
+    verifies   R-81
+    verifies   R-82
+    verifies   R-83
+    given      A root holds one scenario with no file, one with a stub and one whose claimed test fails.
+    when       The binder verifies the root.
+    then       The reasons of the first scenario include no-file, those of the second include stub and those of the third include failing.
+
+Scenario S-34
+    verifies   R-77
+    verifies   R-28
+    given      A root has no hole, no orphan and no duplicate.
+    when       The binder verifies it in strict mode and then in non-strict mode.
+    then       Strict mode exits with code 0.
+    then       Non-strict mode exits with code 0.
+
+Scenario S-35
+    verifies   R-93
+    given      The test command exits non-zero while no test fails.
+    when       The binder reads the run.
+    then       The run is invalid.
+
+Scenario S-36
+    verifies   R-87
+    verifies   R-89
+    given      A spec is marked stubs ids and holds a scenario with an author-supplied line.
+    when       The binder writes a stub and an agent writes a scenario line.
+    then       The stub holds no scenario line.
+    then       The scenario line carries SAMPLE: or TODO(someone):.
+
+Scenario S-37
+    verifies   R-90
+    verifies   R-91
+    verifies   R-92
+    verifies   R-144
+    given      A verdict, a lock and a run record are written.
+    when       The binder writes them.
+    then       The verdict file holds only ids, hashes, state names and counts.
+    then       Each lock row holds only the pins, hashes, test ids, red kind and accepted_by.
+    then       The run record holds no timestamp, absolute path, host name, user name or commit id.
+    then       The lock has one sorted line for each scenario.
+
+Scenario S-38
+    verifies   R-117
+    verifies   R-118
+    verifies   R-119
+    given      A lock row holds the hash of a Term that a requirement uses.
+    given      The meaning of that Term changes, and separately the why of the Outcome that the requirement serves changes.
+    given      A second requirement uses a Term whose own meaning uses another Term, and only that other Term changes.
+    when       The binder verifies the root.
+    then       The scenarios of the requirement are the hole stale-requirement for the changed Term.
+    then       The changed why alone reports no hole.
+    then       The changed why flags the requirement for review by a named person as why changed since approval.
+    then       The scenarios of the second requirement report no hole, since the lock row follows one hop only.
+
+Scenario S-39
+    verifies   R-120
+    given      A lock or a verdict names a hole reason that the binder does not know.
+    given      A run record holds a skip reason that the binder does not know.
+    given      A lock names a red kind that the binder does not know.
+    when       The binder reads each.
+    then       The binder reads each file and keeps the unknown value.
+    then       The binder does not fail on any unknown value.
+
+Scenario S-40
+    verifies   R-123
+    verifies   R-124
+    verifies   R-125
+    given      An implementer role submits a scenario of a root with origin new.
+    given      The red commit compiles, and the verifier role re-runs red on it.
+    given      A second submission names a red commit whose re-run misses one claimed test id.
+    given      A third submission names a red commit whose re-run fails one claimed test with failure kind other.
+    when       The verifier role accepts each scenario.
+    then       The binder accepts the first, whose claimed test ids are the same and each failed with failure kind assert.
+    then       The binder refuses the second for the missing test id.
+    then       The binder refuses the third for the failure kind other.
+    then       The submission of the first names the red commit.
+    then       The red commit id is in the acceptance event and in no run record or lock row.
+
+Scenario S-41
+    verifies   R-126
+    verifies   R-128
+    given      A scenario file exists with no lock row.
+    when       The binder verifies the root and the verifier role then accepts.
+    then       The scenario is the hole unaccepted.
+    then       The accept writes the row from the green run record and the red run record.
+
+Scenario S-42
+    verifies   R-129
+    given      An implementer role left run records in a record folder.
+    when       The gate runs.
+    then       The gate starts from an empty record folder.
+
+Scenario S-43
+    verifies   R-130
+    given      A declared link names a Requirement, a root and a function.
+    when       The binder reads the link.
+    then       The link is its own record.
+    then       A renamed function does not change the hash of the Requirement.
+
+Scenario S-44
+    verifies   R-131
+    verifies   R-132
+    given      An approval record names a Requirement, its pin, a Person and a time.
+    given      A second approval record lacks the field by.
+    when       The binder reads each record.
+    then       The binder reads the first record from its own file and finds no approval field in the Requirement.
+    then       The binder exits with code 2 for the second record.
+
+Scenario S-45
+    verifies   R-133
+    verifies   R-134
+    given      A run record of an earlier tree says a test passed.
+    given      Two run records of the present tree disagree on one claimed test.
+    when       The binder verifies the root.
+    then       It reads no run record of the earlier tree.
+    then       It reports the hole undecided for the disagreeing test.
+
+Scenario S-46
+    verifies   R-135
+    verifies   R-136
+    verifies   R-137
+    given      The result paths and the record folder sit in a root's tree.
+    given      A second config declares result paths inside the tree and does not ignore them.
+    when       The binder takes the fingerprint and reads each config.
+    then       The result paths and the record folder are out of the fingerprint.
+    then       It refuses the second config.
+    then       The binder prints the effective ignore list beside the verdict, and the verdict file does not hold it.
+
+Scenario S-47
+    verifies   R-138
+    verifies   R-139
+    verifies   R-140
+    verifies   R-141
+    given      A lock row holds the Root and Spec item hashes of the config.
+    given      The origin of the root changes from new to existing.
+    when       The binder reads the config and verifies the root.
+    then       The binder reads the config through veral emit.
+    then       Every scenario of the root is harness-changed.
+    then       Only the maintainer role accepts the changed config, with a named person's word.
+
+Scenario S-48
+    verifies   R-142
+    verifies   R-143
+    verifies   R-156
+    given      A role accepts a scenario.
+    when       The binder writes the acceptance.
+    then       One line is appended to the event file and then the lock row is rewritten.
+    then       The event line holds kind, key, subject, inputs and a claim.
+    then       The claim holds property, verdict, error_side and an evidence_kind that is one of the five evidence kinds.
+
+Scenario S-49
+    verifies   R-145
+    verifies   R-146
+    verifies   R-147
+    verifies   R-155
+    verifies   R-120
+    given      A spec.json has an unknown format major.
+    given      A second has an unknown hash_scheme.
+    given      A third has a produced_by that the binder does not know and a changed schema digest.
+    given      A fourth has a format_minor that the binder does not know.
+    given      A fifth has no format_minor.
+    when       The binder reads each.
+    then       It refuses the first on its format major.
+    then       It refuses the second on its hash_scheme.
+    then       It reads the third, the fourth and the fifth and gates on nothing else.
+
+Scenario S-50
+    verifies   R-148
+    given      A spec.json lacks the class Scenario.
+    given      A lock has a row that lacks a field that the binder reads by name.
+    when       The binder reads each.
+    then       The binder exits with code 2 for the spec.json.
+    then       The binder exits with code 2 for the lock.
+
+Scenario S-51
+    verifies   R-149
+    verifies   R-150
+    given      A spec is marked stubs ids.
+    given      A scenario file holds a test that is not named then_<n>.
+    when       The binder writes the stubs and a role accepts the scenario.
+    then       Each stub names its tests then_<n>.
+    then       The binder refuses the acceptance.
+
+Scenario S-53
+    verifies   R-152
+    given      A root has origin new and the verifier role re-runs red on the red commit.
+    when       The re-run ends.
+    then       The temporary checkout sat under its dedicated folder and ran only through the test runner.
+
+Scenario S-55
+    verifies   R-158
+    given      An approval record names a Requirement, its pin, a Person, a time and the field assisted_by with a role.
+    given      A second approval record names the four fields and no assisted_by.
+    when       The binder reads each record.
+    then       The binder reads the role of the first record as the role that helped, and the Person of its field by as the signer.
+    then       The binder exits with code 2 for neither record.
+
+Scenario S-56
+    verifies   R-159
+    given      The why of an Outcome changed, so a requirement that serves it is flagged why changed since approval.
+    given      An approval record for that requirement names a pin that is not its current pin.
+    given      A second approval record names a Person and its current pin.
+    when       The binder reads the first record alone, and then both.
+    then       The flag stays when only the first record exists.
+    then       The flag clears once the second record exists.
+
+Scenario S-200
+    verifies   R-200
+    verifies   R-201
+    verifies   R-203
+    verifies   R-206
+    given      The config declares one root with the evidence kind bounded check and an extent, and one root with no evidence kind.
+    when       A role accepts one scenario in each root and the binder writes the verdict.
+    then       The evidence_kind of the claim of the first event is bounded check.
+    then       The evidence_kind of the claim of the second event is executed examples.
+    then       The printed line of each pair shows the evidence kind and the extent of its root.
+    then       The sentence of R-21 is still printed, and the verdict file holds no extent text.
+
+Scenario S-201
+    verifies   R-202
+    verifies   R-204
+    given      A requirement states the evidence floor bounded check.
+    given      Its first scenario is bound only in a root with the evidence kind executed examples.
+    given      Its second scenario is bound in no root.
+    when       The binder verifies.
+    then       It reports the hole weak for the first scenario.
+    then       It does not list weak for the second scenario.
+
+Scenario S-202
+    verifies   R-201
+    verifies   R-202
+    verifies   R-204
+    given      One requirement states the evidence floor bounded check, and its scenario is bound in a root with the evidence kind proof.
+    given      One requirement states the evidence floor declared link, and its scenario is bound in a root with the evidence kind executed examples.
+    given      One requirement states the evidence floor proof, and its scenario is bound only in a root with the evidence kind bounded check.
+    given      One requirement states the evidence floor bounded check, and its scenario is bound only in a root that declares no evidence kind.
+    when       The binder verifies.
+    then       It reports no hole weak for the first and the second requirement.
+    then       It reports the hole weak for the third and the fourth requirement.
+
+Scenario S-203
+    verifies   R-205
+    given      A requirement names the conditions C-1.
+    given      Its first scenario is bound in a measuring root that names the conditions C-2 and in a root that names none.
+    given      Its second scenario is bound in a measuring root that names the conditions C-1.
+    given      Its third scenario is bound in no root.
+    when       The binder verifies.
+    then       It reports the hole weak for the first scenario.
+    then       It reports no hole weak for the second and the third scenario.
+
+Scenario S-204
+    verifies   R-204
+    given      An approved requirement states the evidence floor bounded check, and its scenario is bound only in a root with the evidence kind executed examples.
+    when       The binder runs once in strict mode and once in non-strict mode, as R-27 and R-28 describe.
+    then       It exits with code 1 in strict mode.
+    then       It exits with code 0 in non-strict mode and counts the hole weak.
+
+Scenario S-205
+    verifies   R-207
+    verifies   R-208
+    given      A partial root holds no scenario file for one scenario, and a second root holds that file.
+    given      A root that is not partial holds no scenario file for a second scenario, and no other root holds it.
+    given      Every root of a third spec is partial, and none holds the file for one scenario.
+    when       The binder verifies and then runs stubs.
+    then       It reports no hole no-file in the partial root for the first scenario.
+    then       It reports the hole no-file for the second and the third scenario.
+    then       It writes no stub in the partial root.
+    then       It writes a stub in the root that is not partial for the second scenario.
+
+Scenario S-206
+    verifies   R-153
+    given      A scenario is accepted with red kind tdd.
+    given      A folder that the accept did not make stands at the name that a second accept would use.
+    when       Each accept ends.
+    then       No folder or checkout that the first accept made is left.
+    then       The second accept is refused and the folder keeps its content.
+
+Scenario S-207
+    verifies   R-209
+    given      A scenario has a red run record and a green run record.
+    when       The scenario is accepted with red kind tdd.
+    then       The acceptance event holds the run id of the red run record and then of the green run record.

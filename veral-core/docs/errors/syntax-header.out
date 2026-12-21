@@ -1,0 +1,10 @@
+error: syntax
+  syntax-header.veral:2:10
+  `extra` is a second word on a header line; an id is one word.
+
+  2 | Term t-1 extra
+    |          ^^^^^
+
+  Expected: <Class> <id>, with the id as one word.
+
+1 problem in 1 file.

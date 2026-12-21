@@ -1,0 +1,203 @@
+error: unknown-field
+  data-faults.veral:6:5
+  The class Term has no field called `wrd`.
+
+  6 |     wrd        one
+    |     ^^^
+
+  Fields of Term: id, word, kind, meaning, broader, see_also
+
+error: unknown-value
+  data-faults.veral:13:16
+  `thng` is not a value of TermKind.
+
+  13 |     kind       thng
+     |                ^^^^
+
+  Expected one of: thing, state, event, action, relation
+  Did you mean `thing`?
+
+error: missing-field
+  data-faults.veral:17:1
+  Term t-3 has no `meaning` line.
+
+  17 | Term t-3
+     | ^^^^^^^^
+
+  The schema needs one `meaning` line (schema line 14).
+
+error: repeated-field
+  data-faults.veral:24:5
+  `word` is given more than once, but it takes one value.
+
+  24 |     word       four again
+     |     ^^^^
+
+  Expected: one line. Mark the field `*` or `+` in the schema to allow several.
+
+error: bad-id
+  data-faults.veral:29:13
+  `RX-5` is not a valid id for a Requirement.
+
+  29 | Requirement RX-5
+     |             ^^^^
+
+  Expected: an id that matches /R-[0-9]+/ (schema line 19)
+  Ids look like `R-1` or `R-6`.
+
+error: bad-id
+  data-faults.veral:39:6
+  `service` is already the id of a Term (line 13 of base.veral).
+
+  39 | Term service
+     |      ^^^^^^^
+
+  Expected: each id is used once in its class.
+
+error: unknown-class
+  data-faults.veral:45:1
+  No class is called `Widget`.
+
+  45 | Widget w-1
+     | ^^^^^^
+
+  Classes: Term, Requirement, Scenario, Person, Outcome
+
+error: unknown-term
+  data-faults.veral:51:16
+  No Term is called `servce`.
+
+  51 |     system     servce
+     |                ^^^^^^
+
+  Defined Term ids: service, t-1, t-2, t-3, t-4
+  Did you mean `service`?
+
+error: unknown-term
+  data-faults.veral:56:16
+  No Outcome is called `O-9`.
+
+  56 |     serves     O-9
+     |                ^^^
+
+  Defined Outcome ids: O-2, O-3, O-4, O-5, O-6
+
+error: rule-failed
+  data-faults.veral:60:5
+  Requirement R-7 has pattern event, which needs a `when` line.
+
+  60 |     pattern    event
+     |     ^^^^^^^^^^^^^^^^
+
+  The slot line (schema line 59):
+      event       when
+  Add a `when` line, or set `pattern` to one of: ubiquitous, state, unwanted, optional, complex.
+
+error: rule-failed
+  data-faults.veral:70:5
+  Requirement R-8 has pattern ubiquitous, which uses no slot, so it must have no `when` line.
+
+  70 |     pattern    ubiquitous
+     |     ^^^^^^^^^^^^^^^^^^^^^
+  73 |     when       something happens
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  The slot line (schema line 58):
+      ubiquitous  none
+  Remove the `when` line, or set `pattern` to one of: event, state, unwanted, optional, complex.
+
+error: rule-failed
+  data-faults.veral:81:5
+  Requirement R-9 has pattern state, which uses `while` only, so it must have no `when` line.
+
+  81 |     pattern    state
+     |     ^^^^^^^^^^^^^^^^
+  85 |     when       something happens
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  The slot line (schema line 60):
+      state       while
+  Remove the `when` line, or set `pattern` to one of: ubiquitous, event, unwanted, optional, complex.
+
+error: rule-failed
+  data-faults.veral:93:5
+  Requirement R-10 has pattern complex, which needs at least 2 of `when`, `while`, `if`, `where`; it has 1.
+
+  93 |     pattern    complex
+     |     ^^^^^^^^^^^^^^^^^^
+
+  The slot line (schema line 63):
+      complex     at least 2
+  Add a `while`, `if` or `where` line, or set `pattern` to one of: ubiquitous, event, state, unwanted, optional.
+
+error: rule-failed
+  data-faults.veral:108:5
+  Requirement R-11 is approved, so some Scenario must refer to it in `verifies`, or it needs a `waiver` line.
+
+  108 |     status     approved
+      |     ^^^^^^^^^^^^^^^^^^^
+
+  The rule (schema line 65):
+      if status = approved then referenced by Scenario.verifies or waiver not empty
+  Add a `waiver` line, or a Scenario with a `verifies` line for R-11, or set `status` to one of: draft, retired.
+
+error: rule-failed
+  data-faults.veral:118:5
+  Requirement R-3 is approved, so every outcome it serves must be adopted; O-2 is proposed.
+
+  118 |     status     approved
+      |     ^^^^^^^^^^^^^^^^^^^
+  120 |     serves     O-2
+      |     ^^^^^^^^^^^^^^
+
+  The rule (schema line 66):
+      if status = approved then every serves has standing = adopted
+  Set `standing` of O-2 to `adopted`, remove the `serves` line for O-2, or set `status` to one of: draft, retired.
+
+error: rule-failed
+  data-faults.veral:128:5
+  Outcome O-3 breaks a rule: its standing is adopted but it has no adopted_by.
+
+  128 |     standing   adopted
+      |     ^^^^^^^^^^^^^^^^^^
+
+  The rule (schema line 69):
+      if standing = adopted then adopted_by not empty
+  Add a `adopted_by` line, or set `standing` to one of: unwritten, proposed, held, retired.
+
+error: rule-failed
+  data-faults.veral:134:5
+  Outcome O-4 breaks a rule: its standing is proposed, so it must have no `adopted_by` line.
+
+  134 |     standing   proposed
+      |     ^^^^^^^^^^^^^^^^^^^
+  136 |     adopted_by u-1
+      |     ^^^^^^^^^^^^^^
+
+  The rule (schema line 70):
+      if standing = proposed then adopted_by empty
+  Remove the `adopted_by` line, or set `standing` to one of: unwritten, held, adopted, retired.
+
+error: rule-failed
+  data-faults.veral:141:5
+  Outcome O-5 is adopted, so its `why` must be in someone's own words; it still holds a placeholder.
+
+  141 |     standing   adopted
+      |     ^^^^^^^^^^^^^^^^^^
+  140 |     why        TODO(someone): the why in your words
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  The rule (schema line 74):
+      if standing = adopted then why not placeholder
+  Replace the placeholder in `why`, or set `standing` to one of: unwritten, proposed, held, retired.
+
+error: missing-field
+  data-faults.veral:149:1
+  Scenario S-1 has no `verifies` line.
+
+  149 | Scenario S-1
+      | ^^^^^^^^^^^^
+
+  The schema needs at least one `verifies` line (schema line 40).
+
+19 problems in 1 file.

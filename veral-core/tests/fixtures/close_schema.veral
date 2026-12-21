@@ -1,0 +1,7 @@
+enum Pick: aa | ab
+enum Mode: alpha
+
+class Item
+    id       identifier
+    pick?    Pick
+    mode?    Mode

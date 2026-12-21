@@ -1,0 +1,15 @@
+enum Level: low | high
+
+class Part
+    id      identifier
+    word    text
+
+class Box
+    id       identifier /B-[0-9]+/
+    label    text
+    title?   text unhashed
+    level    Level
+    parts*   Part
+    lines*   text
+
+rank Box by level: allow low high

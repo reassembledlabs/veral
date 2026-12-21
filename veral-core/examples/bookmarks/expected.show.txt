@@ -1,0 +1,10 @@
+R-1 (approved, tier 1, verified by S-1): The bookmark service shall answer every request with a JSON body.
+R-2 (approved, tier 1, verified by S-2): When a client sends a new web address to a collection, the bookmark service shall store the bookmark and answer with its id.
+R-3 (approved, tier 1, verified by S-2): When a client asks for a bookmark that does not exist, the bookmark service shall answer with a not-found error.
+R-4 (approved, tier 3): While a collection is a private collection, the bookmark service shall hide its bookmarks from every client but its owner.
+R-5 (approved, tier 3, verified by S-3): If a client sends text that is not a web address, then the bookmark service shall refuse the bookmark and say which part is wrong.
+R-6 (draft, tier 3): Where the client turns on tags, the bookmark service should let the client label a bookmark with one or more tags.
+R-7 (approved, tier 3): While a collection is a private collection, when a client asks to share it, the bookmark service shall refuse, unless the client is its owner.
+R-8 (draft, tier 5, provisional): When a client asks for all the bookmarks of a collection, the bookmark service may send them in pages of a size the client chooses.
+R-9 (draft, unranked): The bookmark service should keep a bookmark for as long as its client does not delete it.
+R-10 (retired, unranked): The bookmark service may offer an export of all the bookmarks of a client.

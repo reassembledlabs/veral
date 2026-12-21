@@ -1,0 +1,8 @@
+enum Pick: aa | ab
+
+class Item
+    id        identifier /I-[0-9]+/
+    pick      Pick
+    tags*     text
+
+rule Item: if pick = aa then tags not empty

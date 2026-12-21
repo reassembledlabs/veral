@@ -1,0 +1,26 @@
+Term requirement
+    word       requirement
+    kind       thing
+    meaning    A placeholder meaning.
+
+Term scenario
+    word       scenario
+    kind       thing
+    meaning    A placeholder meaning.
+
+Requirement R-1
+    pattern    ubiquitous
+    system     requirement
+    obligation shall
+    response   Placeholder response A.
+    status     draft
+    uses       requirment
+    uses       scenario
+
+Requirement R-2
+    pattern    ubiquitous
+    system     scenario
+    obligation shall
+    response   Placeholder response B.
+    status     draft
+    uses       scenario

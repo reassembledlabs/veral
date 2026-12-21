@@ -1,0 +1,5 @@
+# syntax: a field line with no block header above it. A line of 6 spaces further down is reported as well.
+    word       one
+
+Term t-1
+      word       two

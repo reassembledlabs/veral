@@ -1,0 +1,22 @@
+# The schema of the verification config (`veral-verify`). Veral reads a config only through `veral emit` run on this schema, so that each
+# Root and Spec item has a hash (R-138, R-139). Placeholder words only; a config names no story text.
+enum Language: rust | kotlin | python | cpp | swift | typescript
+enum Origin: new | existing
+enum StubText: lines | ids
+
+class Spec
+    id         identifier
+    schema     text
+    files+     text
+    stubs      StubText
+
+class Root
+    id         identifier
+    spec       Spec
+    language   Language
+    origin     Origin
+    scenarios  text
+    tree+      text
+    ignore*    text
+    harness*   text
+    results+   text

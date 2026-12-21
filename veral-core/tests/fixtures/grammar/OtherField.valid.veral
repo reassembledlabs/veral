@@ -1,0 +1,4 @@
+class Item
+    id      identifier
+    size    text
+    note?   text

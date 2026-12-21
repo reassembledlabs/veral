@@ -1,0 +1,14 @@
+# A slot table with faults. Only the slot table is wrong here; the rest of the schema is sound.
+enum Kind: a | b | c
+
+class Thing
+    id         identifier
+    kind       Kind
+    x?         text
+    y?         text
+    z          text
+
+slots Thing by kind: x | y | z
+    a  x
+    a  y
+    b  at least 5

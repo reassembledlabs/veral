@@ -1,0 +1,9 @@
+Requirement R-1
+    pattern    unwanted
+    system     term-a
+    obligation shall
+    when       Placeholder trigger A.
+    if         Placeholder condition A.
+    response   Placeholder response A.
+    status     draft
+    uses       term-a

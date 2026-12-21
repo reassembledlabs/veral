@@ -1,0 +1,4 @@
+enum Kind: a | | b
+
+class Term
+    id    identifier

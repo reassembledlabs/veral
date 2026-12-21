@@ -1,0 +1,9 @@
+Outcome O-1
+    standing   adopted
+Requirement R-7
+    system     thing
+    obligation shall
+    when       placeholder event A happens
+    response   placeholder response A.
+    status     draft
+    serves     O-1

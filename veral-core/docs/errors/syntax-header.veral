@@ -1,0 +1,5 @@
+# syntax: a header line with a second word. An id is one word.
+Term t-1 extra
+    word       one
+    kind       thing
+    meaning    A placeholder meaning.

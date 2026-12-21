@@ -1,0 +1,8 @@
+enum Status: draft | approved
+
+class Requirement
+    id         identifier
+    status     Status
+    scenarios* text
+
+rule Requirement: if statuss = approved then scenarios not empty

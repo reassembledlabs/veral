@@ -1,0 +1,27 @@
+# The outcomes of the command-line example, in a strict order: one outcome in each tier.
+# Every why and evidence is a SAMPLE, never a real reason.
+
+Outcome O-1
+    why        SAMPLE: a stated outcome A
+    standing   adopted
+    written_by human
+    adopted_by u-1
+    evidence   SAMPLE: evidence A
+
+Outcome O-2
+    why        SAMPLE: a stated outcome B
+    standing   adopted
+    written_by human
+    adopted_by u-1
+    evidence   SAMPLE: evidence B
+
+Outcome O-3
+    why        SAMPLE: a stated outcome C
+    standing   proposed
+    written_by agent
+
+# Reprioritising is moving an id to another line.
+rank Outcome
+    1  O-2
+    2  O-1
+    3  O-3

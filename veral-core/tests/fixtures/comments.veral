@@ -1,0 +1,17 @@
+# Comments at depth 0 and depth 4 are ignored; a hash inside a value is kept.
+Term term-a
+    # the word shown for the system
+    word       placeholder system
+    kind       thing
+    meaning    Placeholder meaning A.
+
+# a comment between blocks
+Requirement R-1
+    pattern    event
+    system     term-a
+    obligation shall
+    # a comment between field lines
+    when       Placeholder # trigger
+    response   Placeholder response.
+    status     draft
+    uses       term-a

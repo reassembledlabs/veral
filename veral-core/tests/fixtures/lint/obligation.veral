@@ -1,0 +1,7 @@
+Requirement R-4
+    system     thing
+    obligation should
+    when       placeholder event A happens
+    response   placeholder response A.
+    status     approved
+    source     Placeholder source A

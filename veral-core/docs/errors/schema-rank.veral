@@ -1,0 +1,13 @@
+# A gate and rank declarations with faults. The gate goes through a field that is not a reference; the first rank goes by a field
+# with a mark and requires a value that it does not allow; a class has one rank declaration only.
+enum Level: low | high
+
+class Item
+    id         identifier
+    level      Level
+    tag?       Level
+    other      text
+
+rule Item: if level = high then every other has level = high
+rank Item by tag: allow low, require high
+rank Item by level: allow low high

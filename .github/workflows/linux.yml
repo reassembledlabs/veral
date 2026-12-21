@@ -1,0 +1,111 @@
+# Builds and tests `veral-core`, `veral-verify`, and `veral` on linux/arm64, in a slim Debian container.
+# It reads the code and nothing else: no secrets, a read-only token, and no write to the repository.
+# The same checks run on every push, pull request, and by hand. A run fails if any test fails,
+# is ignored, or if a crate runs no tests. Code on the branch can turn it green; this file should not need an edit.
+# One thing the branch may add: scripts/linux-packages.txt, one Debian package name a line. Each name is printed in the summary.
+name: linux
+
+on:
+  push:
+    branches: ["**"]
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  slim-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      # actions/checkout v7.0.1 (MIT), pinned by commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Build and test workspace in slim Debian
+        env:
+          # The official Rust 1.99.1 image on Debian 12 (glibc), pinned by digest.
+          IMAGE: rust:1.99.1-slim-bookworm@sha256:f2c004e3d2d8b547e8cf7ffbc29205385f4e71d23e53e4e383065db5e9f822cd
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/in" "$RUNNER_TEMP/out"
+          chmod 777 "$RUNNER_TEMP/out"
+
+          # Runs as root in the container: the packages, a copy of the code, and an ordinary user for the tests.
+          cat > "$RUNNER_TEMP/in/setup.sh" <<'SETUP'
+          set -euo pipefail
+          packages="git"
+          if [ -f /src/scripts/linux-packages.txt ]; then
+            extra=$(grep -vE '^[[:space:]]*(#|$)' /src/scripts/linux-packages.txt || true)
+            for name in $extra; do
+              [[ "$name" =~ ^[a-z0-9][a-z0-9+.-]*$ ]] || { echo "linux-packages.txt: not a package name: $name"; exit 1; }
+              packages="$packages $name"
+            done
+          fi
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $packages > /out/apt.log 2>&1 \
+            || { tail -20 /out/apt.log; exit 1; }
+          echo "$packages" > /out/packages
+          useradd --create-home tester
+          cp -a /src /work
+          chown -R tester: /work
+          exec runuser -u tester -- env HOME=/home/tester bash /in/test.sh
+          SETUP
+
+          # Runs as that user: tests per crate (refusing an empty or ignored test run).
+          cat > "$RUNNER_TEMP/in/test.sh" <<'TEST'
+          set -uo pipefail
+          cd /work
+          s=/out/summary.md
+          {
+            echo "## veral on linux/arm64"
+            echo "- machine: $(uname -m), $(. /etc/os-release; echo "$PRETTY_NAME"), $(ldd --version | head -1)"
+            echo "- compiler: $(rustc --version)"
+            echo "- packages added: $(cat /out/packages)"
+            echo "- ps in the image: $(command -v ps || echo none)"
+          } > "$s"
+          bad=0
+          for crate in veral-core veral-verify veral; do
+            log=/out/$crate.log
+            code=0
+            cargo test --locked --no-fail-fast -p "$crate" 2>&1 | tee "$log" || code=$?
+            sum() { grep -E '^test result: ' "$log" | sed -nE "s/.* ([0-9]+) $1.*/\1/p" | awk '{ n += $1 } END { print n + 0 }'; }
+            passed=$(sum passed); failed=$(sum failed); ignored=$(sum ignored)
+            verdict=PASSED
+            if [ "$code" -ne 0 ] || [ "$passed" -eq 0 ] || [ "$failed" -ne 0 ] || [ "$ignored" -ne 0 ]; then verdict=FAILED; bad=1; fi
+            echo "- **$crate: $verdict** (exit $code; $passed passed, $failed failed, $ignored ignored)" >> "$s"
+            if [ "$passed" -eq 0 ]; then echo "  - no test ran, which counts as a failure" >> "$s"; fi
+            if [ "$verdict" = FAILED ]; then
+              {
+                echo '```text'
+                grep -E '^(test .* FAILED|error(\[|:)|.* panicked at )' "$log" | cut -c1-300 | sort -u | head -60
+                echo '--- last lines'
+                tail -40 "$log" | cut -c1-300
+                echo '```'
+              } >> "$s"
+            fi
+          done
+          if [ "$bad" -eq 0 ]; then echo "- RESULT: PASSED" >> "$s"; else echo "- RESULT: FAILED" >> "$s"; fi
+          exit "$bad"
+          TEST
+
+          docker run --rm --platform linux/arm64 \
+            -e RUSTUP_TOOLCHAIN=1.99.1 -e CARGO_TERM_COLOR=never \
+            -v "$PWD":/src:ro -v "$RUNNER_TEMP/in":/in:ro -v "$RUNNER_TEMP/out":/out \
+            "$IMAGE" bash /in/setup.sh
+
+      - name: Show the summary on the run's page
+        if: always()
+        run: |
+          if [ -s "$RUNNER_TEMP/out/summary.md" ]; then
+            cat "$RUNNER_TEMP/out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The tests did not start. The cause is in the step above." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

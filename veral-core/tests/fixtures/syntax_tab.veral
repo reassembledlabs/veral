@@ -1,0 +1,16 @@
+Term requirement
+    word       requirement
+    kind       thng
+    meaning    A placeholder meaning.
+
+Term scenario
+    word       scenario
+    kind       thing
+    meaning    A placeholder meaning.
+
+Requirement R-1
+	pattern    event
+    text       Placeholder line A.
+    status     draft
+    uses       requirement
+    meening    A placeholder meaning.

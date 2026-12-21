@@ -1,0 +1,19 @@
+error: syntax
+  syntax-value.veral:3:5
+  The field `word` has no value.
+
+  3 |     word
+    |     ^^^^
+
+  Expected: a value after the field name, on the same line or on the lines indented under it.
+
+error: syntax
+  syntax-value.veral:8:1
+  A tab is not allowed; indent with spaces.
+
+  8 | →word       two
+    | ^
+
+  Expected: a line starts with 0, 4 or 8 spaces, and no tab is used.
+
+2 problems in 1 file.

@@ -1,0 +1,8 @@
+# My first file: one part and one box that holds it.
+Part lid
+    word       lid
+
+Box B-1
+    label      A small box
+    size       small
+    parts      lid

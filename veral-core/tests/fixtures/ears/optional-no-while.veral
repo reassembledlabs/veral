@@ -1,0 +1,9 @@
+Requirement R-1
+    pattern    optional
+    system     term-a
+    obligation shall
+    while      Placeholder state A.
+    where      Placeholder feature A.
+    response   Placeholder response A.
+    status     draft
+    uses       term-a

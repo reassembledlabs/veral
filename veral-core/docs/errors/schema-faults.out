@@ -1,0 +1,82 @@
+error: syntax
+  schema-faults.veral:3:6
+  `Size` is already the name of an enum or class (line 2).
+
+  3 | enum Size: huge | tiny
+    |      ^^^^
+
+  Expected: each enum and class has a name of its own.
+
+error: missing-field
+  schema-faults.veral:5:7
+  The class Thing has no `id` field.
+
+  5 | class Thing
+    |       ^^^^^
+
+  Expected: a field line `id  identifier`.
+
+error: unknown-class
+  schema-faults.veral:10:16
+  No type, enum or class is called `Gadget`.
+
+  10 |     thing      Gadget
+     |                ^^^^^^
+
+  Types: text, identifier, Size, Size, Thing, Holder, Shape
+
+error: syntax
+  schema-faults.veral:12:5
+  The class Holder has the field `size` twice.
+
+  12 |     size       Size
+     |     ^^^^
+
+  Expected: each field once in a class.
+
+error: syntax
+  schema-faults.veral:15:27
+  This is not a pattern the language can read.
+
+  15 |     id         identifier /S-[a-/
+     |                           ^^^^^^^
+
+  Expected: /<pattern>/, as in `/R-[0-9]+/`.
+
+error: unknown-value
+  schema-faults.veral:17:24
+  `medium` is not a value of Size.
+
+  17 | rule Holder: if size = medium then label not empty
+     |                        ^^^^^^
+
+  Expected one of: small, large
+
+error: unknown-field
+  schema-faults.veral:17:36
+  The class Holder has no field called `label`.
+
+  17 | rule Holder: if size = medium then label not empty
+     |                                    ^^^^^
+
+  Fields of Holder: id, thing, size, size
+
+error: unknown-field
+  schema-faults.veral:18:55
+  The field `label` of Thing is not a reference to Holder.
+
+  18 | rule Holder: if size = small then referenced by Thing.label or size not empty
+     |                                                       ^^^^^
+
+  Thing has no field that refers to Holder.
+
+error: syntax
+  schema-faults.veral:19:19
+  The field `id` of Holder is not an enum, so a summary cannot go by it.
+
+  19 | summary Holder by id
+     |                   ^^
+
+  Expected: a field whose type is an enum.
+
+9 problems in 1 file.

@@ -1,0 +1,6 @@
+R-1 (draft): The placeholder system shall Placeholder response A.
+R-2 (approved, verified by S-1 S-2): When Placeholder trigger C, the placeholder system shall Placeholder response B.
+R-3 (approved): While Placeholder state A, the placeholder system should Placeholder response C.
+R-4 (draft): If Placeholder condition A, then the placeholder system shall Placeholder response D.
+R-5 (retired): Where Placeholder feature A, the placeholder system may Placeholder response E.
+R-6 (draft, verified by S-2): Where Placeholder feature B, while Placeholder state B, when Placeholder trigger D, if Placeholder condition B, then the placeholder system shall Placeholder response F.

@@ -1,0 +1,8 @@
+class unhashed
+    id      identifier
+
+class Item
+    id      identifier
+    size    unhashed
+    note?   text unhashed
+    tags*   text unhashed

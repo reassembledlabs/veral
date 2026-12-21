@@ -1,0 +1,7 @@
+Requirement R-14
+    system     thing
+    obligation shall
+    when       placeholder event A happens
+    response   Handle dismay and mayday and shoulder and unshould.
+    status     approved
+    source     Placeholder source A

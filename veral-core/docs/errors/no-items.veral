@@ -1,0 +1,1 @@
+# A data file with no block in it. A check of nothing is not a pass: the command exits 2.

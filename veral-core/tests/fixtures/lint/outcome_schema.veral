@@ -1,0 +1,28 @@
+# The lint schema with an Outcome class and a `serves` field: what `veral lint` needs to look for an adopted outcome that nothing serves. Placeholder words only.
+enum Status: draft | approved | retired
+enum Obligation: shall | should | may
+enum Standing: proposed | adopted | held
+
+class Term
+    id          identifier
+    word        text
+
+class Outcome
+    id          identifier /O-[0-9]+/
+    standing    Standing
+
+class Requirement
+    id           identifier /R-[0-9]+/
+    system       Term
+    obligation   Obligation
+    when?        text
+    response     text
+    status       Status
+    source?      text
+    serves*      Outcome
+
+class Scenario
+    id          identifier /S-[0-9]+/
+    verifies+   Requirement
+    when        text
+    then+       text

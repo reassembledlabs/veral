@@ -1,0 +1,5 @@
+/target/
+/logs/
+/mutants.out*/
+*.profraw
+.DS_Store

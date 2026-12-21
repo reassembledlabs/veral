@@ -1,0 +1,2 @@
+enum Pick: aa | ab | ac
+enum Single : only

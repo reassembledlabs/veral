@@ -1,0 +1,4 @@
+Scenario S-1
+    verifies   R-99
+    when       Placeholder trigger A.
+    then       Placeholder outcome A.

@@ -1,0 +1,7 @@
+enum Pick: aa | ab
+
+class Item
+    id      identifier
+    chosen  Pick
+
+summary Item by chosen

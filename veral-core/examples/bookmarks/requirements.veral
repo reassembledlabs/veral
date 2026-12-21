@@ -1,0 +1,185 @@
+# The requirements of a bookmarks web service (a REST API): the glossary, the requirements and the scenarios.
+# Check it:  veral check ../schema.veral people.veral outcomes.veral requirements.veral
+# Read it:   veral show  ../schema.veral people.veral outcomes.veral requirements.veral
+
+# ---- the glossary ----
+
+Term bookmark
+    word       bookmark
+    kind       thing
+    meaning    A saved web address, with an optional note.
+
+Term collection
+    word       collection
+    kind       thing
+    meaning    A named group of bookmarks. A collection belongs to one client
+        and is either public or private.
+    see_also   bookmark
+
+Term private-collection
+    word       private collection
+    kind       state
+    meaning    A collection that only its owner may read.
+    broader    collection
+
+Term bookmark-service
+    word       bookmark service
+    kind       thing
+    meaning    The web service that stores bookmarks and answers requests about them.
+
+Term api-client
+    word       client
+    kind       thing
+    meaning    A program or a person that sends requests to the bookmark service.
+
+Term tag
+    word       tag
+    kind       relation
+    meaning    A short label that links a bookmark to a topic.
+    see_also   bookmark
+
+# ---- the requirements ----
+
+Requirement R-1
+    title      Every answer is JSON
+    pattern    ubiquitous
+    system     bookmark-service
+    obligation shall
+    response   answer every request with a JSON body.
+    status     approved
+    owner      Team A
+    approved_by SAMPLE: a named approver
+    approved_at 2026-12-02
+    uses       bookmark-service
+    serves     O-1
+
+Requirement R-2
+    pattern    event
+    system     bookmark-service
+    obligation shall
+    when       a client sends a new web address to a collection
+    response   store the bookmark and answer with its id.
+    status     approved
+    uses       bookmark-service
+    uses       api-client
+    uses       bookmark
+    uses       collection
+    serves     O-1
+
+Requirement R-3
+    pattern    event
+    system     bookmark-service
+    obligation shall
+    when       a client asks for a bookmark that does not exist
+    response   answer with a not-found error.
+    status     approved
+    uses       bookmark-service
+    uses       bookmark
+    serves     O-1
+
+Requirement R-4
+    pattern    state
+    system     bookmark-service
+    obligation shall
+    while      a collection is a private collection
+    response   hide its bookmarks from every client but its owner.
+    status     approved
+    uses       bookmark-service
+    uses       private-collection
+    serves     O-2
+    waiver     SAMPLE: a waiver text B
+
+Requirement R-5
+    pattern    unwanted
+    system     bookmark-service
+    obligation shall
+    if         a client sends text that is not a web address
+    response   refuse the bookmark and say which part is wrong.
+    status     approved
+    uses       bookmark-service
+    uses       bookmark
+    serves     O-2
+    source     SAMPLE: a source A
+
+Requirement R-6
+    pattern    optional
+    system     bookmark-service
+    obligation should
+    where      the client turns on tags
+    response   let the client label a bookmark with one or more tags.
+    status     draft
+    uses       bookmark-service
+    uses       tag
+    serves     O-3
+
+Requirement R-7
+    pattern    complex
+    system     bookmark-service
+    obligation shall
+    while      a collection is a private collection
+    when       a client asks to share it
+    response   refuse, unless the client is its owner.
+    status     approved
+    uses       bookmark-service
+    uses       private-collection
+    uses       api-client
+    serves     O-2
+    serves     O-3
+    waiver     SAMPLE: a waiver text B
+
+# a draft that serves a proposed (and so only provisionally ranked) outcome
+Requirement R-8
+    pattern    event
+    system     bookmark-service
+    obligation may
+    when       a client asks for all the bookmarks of a collection
+    response   send them in pages of a size the client chooses.
+    status     draft
+    uses       bookmark-service
+    uses       collection
+    serves     O-7
+
+# a draft that serves only a held outcome: its priority is unranked
+Requirement R-9
+    pattern    ubiquitous
+    system     bookmark-service
+    obligation should
+    response   keep a bookmark for as long as its client does not delete it.
+    status     draft
+    uses       bookmark-service
+    serves     O-4
+
+# a retired requirement may still name a retired outcome
+Requirement R-10
+    pattern    ubiquitous
+    system     bookmark-service
+    obligation may
+    response   offer an export of all the bookmarks of a client.
+    status     retired
+    uses       bookmark-service
+    uses       bookmark
+    serves     O-6
+
+# ---- the scenarios ----
+# `verifies` names the requirements a scenario is evidence for. A scenario that verifies nothing is an error.
+
+Scenario S-1
+    verifies   R-1
+    when       A client sends any request.
+    then       The body of the answer is JSON.
+
+Scenario S-2
+    verifies   R-2
+    verifies   R-3
+    given      A collection exists.
+    given      The client knows its name.
+    when       The client sends a new web address to the collection.
+    then       The answer holds the id of the new bookmark.
+    then       Asking for that id returns the bookmark.
+    then       Asking for an id that was never used returns a not-found error.
+
+Scenario S-3
+    verifies   R-5
+    when       The client sends the text Placeholder text A as a web address.
+    then       The bookmark is refused.
+    then       The answer says which part of the text is wrong.

@@ -1,0 +1,6 @@
+R-1 (approved, tier 2, verified by S-1): The countdown shall show the time left in minutes and seconds.
+R-2 (approved, tier 1, verified by S-2): When the user starts the tool with a duration, the countdown shall count down from that duration and print the time left every second.
+R-3 (approved, tier 1, verified by S-3): If the user gives a duration of zero or less, then the countdown shall refuse to start and say that the duration must be more than zero.
+R-4 (draft, tier 3, provisional): Where the user asks for an alarm, the countdown may ring the alarm when the time runs out and stop it when the user presses any key.
+R-5 (draft, tier 2): While the countdown is paused, when the user presses the resume key, the countdown should go on from the time that was left.
+R-6 (retired, tier 2): While the countdown is running, the countdown shall keep the time left on one line of the screen.

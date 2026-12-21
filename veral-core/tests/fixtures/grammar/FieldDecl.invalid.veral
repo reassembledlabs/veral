@@ -1,0 +1,3 @@
+class Item
+    id      identifier
+    1bad    text

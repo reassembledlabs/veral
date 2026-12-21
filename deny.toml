@@ -1,0 +1,41 @@
+# cargo-deny: licences, advisories, bans, sources. Run offline by scripts/check.sh against the local advisory database;
+# the check fails when that database is older than CHECK_ADVISORY_MAX_AGE_DAYS (default 30).
+[graph]
+all-features = true
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+]
+
+[licenses]
+# Permissive only. 0BSD and Unlicense appear only as one choice of a dual licence that also offers MIT.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "ISC",
+    "BSD-3-Clause",
+    "Zlib",
+    "CDLA-Permissive-2.0",
+    "0BSD",
+    "Unlicense",
+]
+confidence-threshold = 0.9
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# The two crates are private (publish = false) and depend on each other by path.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

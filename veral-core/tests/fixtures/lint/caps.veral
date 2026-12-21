@@ -1,0 +1,7 @@
+Requirement R-13
+    system     thing
+    obligation shall
+    when       Should placeholder event A happen
+    response   Handle it PROPERLY as  needed.
+    status     approved
+    source     Placeholder source A

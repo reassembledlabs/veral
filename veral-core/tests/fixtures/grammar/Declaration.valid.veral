@@ -1,0 +1,4 @@
+enum Pick: aa | ab
+class Item
+    id    identifier
+rule Item: if id = aa then id not empty

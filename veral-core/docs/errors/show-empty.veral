@@ -1,0 +1,5 @@
+# A data file that passes `veral check` and holds no Requirement. `veral show` has nothing to show.
+Term service
+    word       service
+    kind       thing
+    meaning    A placeholder meaning.

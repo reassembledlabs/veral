@@ -1,0 +1,13 @@
+Requirement R-5
+    system     thing
+    obligation shall
+    when       placeholder event A happens
+    response   placeholder response A.
+    status     approved
+
+Requirement R-6
+    system     thing
+    obligation may
+    when       placeholder event A happens
+    response   placeholder response A.
+    status     draft

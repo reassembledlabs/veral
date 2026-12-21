@@ -1,0 +1,9 @@
+# A throwaway crate that exists to be run once under cargo-nextest, so that the layout of a failing testcase in the JUnit file is
+# seen, not assumed (veral-verify/FORMATS.md, section 8). Its own [workspace] table keeps it out of the repository workspace.
+[package]
+name = "nextest-red"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]

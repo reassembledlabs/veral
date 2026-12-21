@@ -1,0 +1,1 @@
+veral show needs a schema with a class Requirement (fields system, obligation, response and status, each with no mark), a class Scenario (field verifies), and a class for the system that has a field word with no mark.

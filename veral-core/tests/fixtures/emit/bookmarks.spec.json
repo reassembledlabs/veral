@@ -1,0 +1,2101 @@
+{
+  "checked": [
+    "well-formed",
+    "references resolve",
+    "ids match their patterns",
+    "6 if-then rules",
+    "1 slot table",
+    "1 referenced-by rule",
+    "1 gate rule",
+    "1 rank table"
+  ],
+  "digest": "h2:6a46732748b2ffa1b8ce63661de350d6eea2c28166a9bbee641032c86414b26f",
+  "format": "veral-spec/1",
+  "hash_scheme": "h2",
+  "items": [
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "client"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "A program or a person that sends requests to the bookmark service."
+        ]
+      ],
+      "hash": "h2:b74d07fca497b254451e88c5114fd4d2426e1ffef38b806a1ff7f8742ec5c695",
+      "id": "api-client",
+      "qid": "bookmarks:Term:api-client"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "bookmark"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "A saved web address, with an optional note."
+        ]
+      ],
+      "hash": "h2:fdf805af1f9cb9457bcbf046d65dbf5c0e6db2eb185e3c423b5c8dd7b248fa09",
+      "id": "bookmark",
+      "qid": "bookmarks:Term:bookmark"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "bookmark service"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "The web service that stores bookmarks and answers requests about them."
+        ]
+      ],
+      "hash": "h2:1ca5d269bbb9639b0dcabe532b0cea25ccf87a8b386e17b0b25603c35feadc97",
+      "id": "bookmark-service",
+      "qid": "bookmarks:Term:bookmark-service"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "collection"
+        ],
+        [
+          "kind",
+          "thing"
+        ],
+        [
+          "meaning",
+          "A named group of bookmarks. A collection belongs to one client and is either public or private."
+        ],
+        [
+          "see_also",
+          "bookmark"
+        ]
+      ],
+      "hash": "h2:a45d8518ed4a14906d7591a6ad22fd89c8fc9997f2f39339217e79664b569342",
+      "id": "collection",
+      "qid": "bookmarks:Term:collection"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "private collection"
+        ],
+        [
+          "kind",
+          "state"
+        ],
+        [
+          "meaning",
+          "A collection that only its owner may read."
+        ],
+        [
+          "broader",
+          "collection"
+        ]
+      ],
+      "hash": "h2:862849aca21a4fae0a6d227a57c2fbec42bbb5f8ce87d68309c4572feadd1f7c",
+      "id": "private-collection",
+      "qid": "bookmarks:Term:private-collection"
+    },
+    {
+      "class": "Term",
+      "derived": {},
+      "fields": [
+        [
+          "word",
+          "tag"
+        ],
+        [
+          "kind",
+          "relation"
+        ],
+        [
+          "meaning",
+          "A short label that links a bookmark to a topic."
+        ],
+        [
+          "see_also",
+          "bookmark"
+        ]
+      ],
+      "hash": "h2:38956b57d9a8ea277ceee542a2cb255ad1d174ea6002db4498696b672e65bfe3",
+      "id": "tag",
+      "qid": "bookmarks:Term:tag"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 1
+        },
+        "sentence": "The bookmark service shall answer every request with a JSON body.",
+        "verified_by": [
+          "S-1"
+        ],
+        "words": 11
+      },
+      "fields": [
+        [
+          "title",
+          "Every answer is JSON"
+        ],
+        [
+          "pattern",
+          "ubiquitous"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "response",
+          "answer every request with a JSON body."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "owner",
+          "Team A"
+        ],
+        [
+          "approved_by",
+          "SAMPLE: a named approver"
+        ],
+        [
+          "approved_at",
+          "2026-12-02"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:e816abe07777601ef1e5954b14f053bbc424a5bab456e08f8e90b63c02a41fc2",
+      "id": "R-1",
+      "qid": "bookmarks:Requirement:R-1"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 1
+        },
+        "sentence": "When a client sends a new web address to a collection, the bookmark service shall store the bookmark and answer with its id.",
+        "verified_by": [
+          "S-2"
+        ],
+        "words": 23
+      },
+      "fields": [
+        [
+          "pattern",
+          "event"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "when",
+          "a client sends a new web address to a collection"
+        ],
+        [
+          "response",
+          "store the bookmark and answer with its id."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "api-client"
+        ],
+        [
+          "uses",
+          "bookmark"
+        ],
+        [
+          "uses",
+          "collection"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:bd6c6e441a90a7bc01f79c5186b2322e8b965cc715de1b1229178cfa8f23ebcc",
+      "id": "R-2",
+      "qid": "bookmarks:Requirement:R-2"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 1
+        },
+        "sentence": "When a client asks for a bookmark that does not exist, the bookmark service shall answer with a not-found error.",
+        "verified_by": [
+          "S-2"
+        ],
+        "words": 20
+      },
+      "fields": [
+        [
+          "pattern",
+          "event"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "when",
+          "a client asks for a bookmark that does not exist"
+        ],
+        [
+          "response",
+          "answer with a not-found error."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "bookmark"
+        ],
+        [
+          "serves",
+          "O-1"
+        ]
+      ],
+      "hash": "h2:aaa71853e51a6af151e8e5801901559422e2b5f11d85964959a74cdc1e1eef14",
+      "id": "R-3",
+      "qid": "bookmarks:Requirement:R-3"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 3
+        },
+        "sentence": "While a collection is a private collection, the bookmark service shall hide its bookmarks from every client but its owner.",
+        "verified_by": [],
+        "words": 20
+      },
+      "fields": [
+        [
+          "pattern",
+          "state"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "while",
+          "a collection is a private collection"
+        ],
+        [
+          "response",
+          "hide its bookmarks from every client but its owner."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "private-collection"
+        ],
+        [
+          "serves",
+          "O-2"
+        ],
+        [
+          "waiver",
+          "SAMPLE: a waiver text B"
+        ]
+      ],
+      "hash": "h2:d1dd6fa3dc71edc60238cdf8930eeaabefce7e1e792ccc08dd9e90ec3a24650f",
+      "id": "R-4",
+      "qid": "bookmarks:Requirement:R-4"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 3
+        },
+        "sentence": "If a client sends text that is not a web address, then the bookmark service shall refuse the bookmark and say which part is wrong.",
+        "verified_by": [
+          "S-3"
+        ],
+        "words": 25
+      },
+      "fields": [
+        [
+          "pattern",
+          "unwanted"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "if",
+          "a client sends text that is not a web address"
+        ],
+        [
+          "response",
+          "refuse the bookmark and say which part is wrong."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "bookmark"
+        ],
+        [
+          "serves",
+          "O-2"
+        ],
+        [
+          "source",
+          "SAMPLE: a source A"
+        ]
+      ],
+      "hash": "h2:c05b7b7f51107c06c9c5b173a2531a9514bbd4144444b68a696ea9e36d972a99",
+      "id": "R-5",
+      "qid": "bookmarks:Requirement:R-5"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 3
+        },
+        "sentence": "Where the client turns on tags, the bookmark service should let the client label a bookmark with one or more tags.",
+        "verified_by": [],
+        "words": 21
+      },
+      "fields": [
+        [
+          "pattern",
+          "optional"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "should"
+        ],
+        [
+          "where",
+          "the client turns on tags"
+        ],
+        [
+          "response",
+          "let the client label a bookmark with one or more tags."
+        ],
+        [
+          "status",
+          "draft"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "tag"
+        ],
+        [
+          "serves",
+          "O-3"
+        ]
+      ],
+      "hash": "h2:6d41749cc2f98239fc3a518c66ffa164fad0824f565bade127f6e90ebc1cfaae",
+      "id": "R-6",
+      "qid": "bookmarks:Requirement:R-6"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "ranked",
+          "tier": 3
+        },
+        "sentence": "While a collection is a private collection, when a client asks to share it, the bookmark service shall refuse, unless the client is its owner.",
+        "verified_by": [],
+        "words": 25
+      },
+      "fields": [
+        [
+          "pattern",
+          "complex"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "shall"
+        ],
+        [
+          "while",
+          "a collection is a private collection"
+        ],
+        [
+          "when",
+          "a client asks to share it"
+        ],
+        [
+          "response",
+          "refuse, unless the client is its owner."
+        ],
+        [
+          "status",
+          "approved"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "private-collection"
+        ],
+        [
+          "uses",
+          "api-client"
+        ],
+        [
+          "serves",
+          "O-2"
+        ],
+        [
+          "serves",
+          "O-3"
+        ],
+        [
+          "waiver",
+          "SAMPLE: a waiver text B"
+        ]
+      ],
+      "hash": "h2:2297f878b8277e2a23b985be35f24e03a169bdba8196e5a8a19a79962f403d96",
+      "id": "R-7",
+      "qid": "bookmarks:Requirement:R-7"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "provisional",
+          "tier": 5
+        },
+        "sentence": "When a client asks for all the bookmarks of a collection, the bookmark service may send them in pages of a size the client chooses.",
+        "verified_by": [],
+        "words": 25
+      },
+      "fields": [
+        [
+          "pattern",
+          "event"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "may"
+        ],
+        [
+          "when",
+          "a client asks for all the bookmarks of a collection"
+        ],
+        [
+          "response",
+          "send them in pages of a size the client chooses."
+        ],
+        [
+          "status",
+          "draft"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "collection"
+        ],
+        [
+          "serves",
+          "O-7"
+        ]
+      ],
+      "hash": "h2:05bd7c9e3f2c934c1e55ee04839c926ddfac079898a447439968432646db1431",
+      "id": "R-8",
+      "qid": "bookmarks:Requirement:R-8"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "unranked",
+          "tier": null
+        },
+        "sentence": "The bookmark service should keep a bookmark for as long as its client does not delete it.",
+        "verified_by": [],
+        "words": 17
+      },
+      "fields": [
+        [
+          "pattern",
+          "ubiquitous"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "should"
+        ],
+        [
+          "response",
+          "keep a bookmark for as long as its client does not delete it."
+        ],
+        [
+          "status",
+          "draft"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "serves",
+          "O-4"
+        ]
+      ],
+      "hash": "h2:850c930a26d056b61c49b76b038a636f53c9a3c1eea4bcf692d3576a6d3aec3c",
+      "id": "R-9",
+      "qid": "bookmarks:Requirement:R-9"
+    },
+    {
+      "class": "Requirement",
+      "derived": {
+        "priority": {
+          "state": "unranked",
+          "tier": null
+        },
+        "sentence": "The bookmark service may offer an export of all the bookmarks of a client.",
+        "verified_by": [],
+        "words": 14
+      },
+      "fields": [
+        [
+          "pattern",
+          "ubiquitous"
+        ],
+        [
+          "system",
+          "bookmark-service"
+        ],
+        [
+          "obligation",
+          "may"
+        ],
+        [
+          "response",
+          "offer an export of all the bookmarks of a client."
+        ],
+        [
+          "status",
+          "retired"
+        ],
+        [
+          "uses",
+          "bookmark-service"
+        ],
+        [
+          "uses",
+          "bookmark"
+        ],
+        [
+          "serves",
+          "O-6"
+        ]
+      ],
+      "hash": "h2:2f4a0a51d667ef8d91b1523ed829c3342b9689210eb543b758c62dd8a2793cf3",
+      "id": "R-10",
+      "qid": "bookmarks:Requirement:R-10"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-1"
+        ],
+        [
+          "when",
+          "A client sends any request."
+        ],
+        [
+          "then",
+          "The body of the answer is JSON."
+        ]
+      ],
+      "hash": "h2:50ea464a27a9bbb11cb4da7b391f89ab57401c807f8e5d0f68b1666bc50c5501",
+      "id": "S-1",
+      "qid": "bookmarks:Scenario:S-1"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-2"
+        ],
+        [
+          "verifies",
+          "R-3"
+        ],
+        [
+          "given",
+          "A collection exists."
+        ],
+        [
+          "given",
+          "The client knows its name."
+        ],
+        [
+          "when",
+          "The client sends a new web address to the collection."
+        ],
+        [
+          "then",
+          "The answer holds the id of the new bookmark."
+        ],
+        [
+          "then",
+          "Asking for that id returns the bookmark."
+        ],
+        [
+          "then",
+          "Asking for an id that was never used returns a not-found error."
+        ]
+      ],
+      "hash": "h2:209f9e5776fa6fdadd27419c4acd9cb90bd36ed2691c9e859599b2ee621948f9",
+      "id": "S-2",
+      "qid": "bookmarks:Scenario:S-2"
+    },
+    {
+      "class": "Scenario",
+      "derived": {},
+      "fields": [
+        [
+          "verifies",
+          "R-5"
+        ],
+        [
+          "when",
+          "The client sends the text Placeholder text A as a web address."
+        ],
+        [
+          "then",
+          "The bookmark is refused."
+        ],
+        [
+          "then",
+          "The answer says which part of the text is wrong."
+        ]
+      ],
+      "hash": "h2:fd3168eb0e8a05759e0c968205135d5289fdf323adb51de75363a83f5d7d5900",
+      "id": "S-3",
+      "qid": "bookmarks:Scenario:S-3"
+    },
+    {
+      "class": "Person",
+      "derived": {},
+      "fields": [
+        [
+          "role",
+          "TODO(someone): the role of this person"
+        ]
+      ],
+      "hash": "h2:636742a3225a3de94747f31fae2e3c2db8b98c0863eb8e68a62d5ed589fc976a",
+      "id": "u-1",
+      "qid": "bookmarks:Person:u-1"
+    },
+    {
+      "class": "Person",
+      "derived": {},
+      "fields": [
+        [
+          "role",
+          "TODO(someone): the role of this person"
+        ]
+      ],
+      "hash": "h2:3706cee2744cff9874dbf0d5c1d74ca7e943ccb7249d26acf11808f306542437",
+      "id": "u-2",
+      "qid": "bookmarks:Person:u-2"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome A"
+        ],
+        [
+          "standing",
+          "adopted"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-1"
+        ],
+        [
+          "evidence",
+          "SAMPLE: evidence A"
+        ]
+      ],
+      "hash": "h2:65c9f66fd1fd4c18d161e3278ea9331436a65c9b3eb917420ec9f233b8919a4d",
+      "id": "O-1",
+      "qid": "bookmarks:Outcome:O-1"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome B"
+        ],
+        [
+          "standing",
+          "adopted"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-2"
+        ],
+        [
+          "evidence",
+          "SAMPLE: evidence B"
+        ]
+      ],
+      "hash": "h2:a198ca7f2ccac4491276a1f660031261d80a78237bccf182097805117e1d850f",
+      "id": "O-2",
+      "qid": "bookmarks:Outcome:O-2"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome C"
+        ],
+        [
+          "standing",
+          "adopted"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-2"
+        ]
+      ],
+      "hash": "h2:b21f092346fd21dd454c6d47bdad7bfe0e8c408729205d1cbc7ec4916ad587a0",
+      "id": "O-3",
+      "qid": "bookmarks:Outcome:O-3"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome D"
+        ],
+        [
+          "standing",
+          "held"
+        ],
+        [
+          "written_by",
+          "human"
+        ]
+      ],
+      "hash": "h2:59b6b1174b155dc23c2223e867e9bb6a28c1a2bde7fc7449a85893d80c65ef89",
+      "id": "O-4",
+      "qid": "bookmarks:Outcome:O-4"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "TODO(someone): the why in your words"
+        ],
+        [
+          "standing",
+          "unwritten"
+        ],
+        [
+          "written_by",
+          "agent"
+        ]
+      ],
+      "hash": "h2:5588f747ae8d1b56fd2caa2d2ba9b7094d0e25dc106e9556ddbd4fb9c08b7451",
+      "id": "O-5",
+      "qid": "bookmarks:Outcome:O-5"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome E"
+        ],
+        [
+          "standing",
+          "retired"
+        ],
+        [
+          "written_by",
+          "human"
+        ],
+        [
+          "adopted_by",
+          "u-1"
+        ]
+      ],
+      "hash": "h2:b85068ec4c9c74fb254b0c1db57100b535b3b89f0ec3b190763e3050fc7fd5f1",
+      "id": "O-6",
+      "qid": "bookmarks:Outcome:O-6"
+    },
+    {
+      "class": "Outcome",
+      "derived": {},
+      "fields": [
+        [
+          "why",
+          "SAMPLE: a stated outcome F"
+        ],
+        [
+          "standing",
+          "proposed"
+        ],
+        [
+          "written_by",
+          "agent"
+        ]
+      ],
+      "hash": "h2:e0f7a3694fc3fa39966ef58682146ac28785085b7d6c672b735a8f475d99aa1e",
+      "id": "O-7",
+      "qid": "bookmarks:Outcome:O-7"
+    },
+    {
+      "class": "rank",
+      "derived": {},
+      "fields": [
+        [
+          "1",
+          "O-1"
+        ],
+        [
+          "3",
+          "O-2"
+        ],
+        [
+          "3",
+          "O-3"
+        ],
+        [
+          "5",
+          "O-7"
+        ]
+      ],
+      "hash": "h2:39784bb5a0060f6fdad4a28c0d2f6a088d2aa4af7417fab0b7389113687d2566",
+      "id": "Outcome",
+      "qid": "bookmarks:rank:Outcome"
+    }
+  ],
+  "links": [
+    {
+      "from": [
+        "Term",
+        "collection"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "see_also"
+    },
+    {
+      "from": [
+        "Term",
+        "private-collection"
+      ],
+      "to": [
+        "Term",
+        "collection"
+      ],
+      "type": "broader"
+    },
+    {
+      "from": [
+        "Term",
+        "tag"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "see_also"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-1"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "api-client"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Term",
+        "collection"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-2"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-3"
+      ],
+      "to": [
+        "Outcome",
+        "O-1"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Term",
+        "private-collection"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-4"
+      ],
+      "to": [
+        "Outcome",
+        "O-2"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-5"
+      ],
+      "to": [
+        "Outcome",
+        "O-2"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Term",
+        "tag"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-6"
+      ],
+      "to": [
+        "Outcome",
+        "O-3"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Term",
+        "private-collection"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Term",
+        "api-client"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Outcome",
+        "O-2"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-7"
+      ],
+      "to": [
+        "Outcome",
+        "O-3"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-8"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-8"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-8"
+      ],
+      "to": [
+        "Term",
+        "collection"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-8"
+      ],
+      "to": [
+        "Outcome",
+        "O-7"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-9"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-9"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-9"
+      ],
+      "to": [
+        "Outcome",
+        "O-4"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-10"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "system"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-10"
+      ],
+      "to": [
+        "Term",
+        "bookmark-service"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-10"
+      ],
+      "to": [
+        "Term",
+        "bookmark"
+      ],
+      "type": "uses"
+    },
+    {
+      "from": [
+        "Requirement",
+        "R-10"
+      ],
+      "to": [
+        "Outcome",
+        "O-6"
+      ],
+      "type": "serves"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-1"
+      ],
+      "to": [
+        "Requirement",
+        "R-1"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-2"
+      ],
+      "to": [
+        "Requirement",
+        "R-2"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-2"
+      ],
+      "to": [
+        "Requirement",
+        "R-3"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Scenario",
+        "S-3"
+      ],
+      "to": [
+        "Requirement",
+        "R-5"
+      ],
+      "type": "verifies"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-1"
+      ],
+      "to": [
+        "Person",
+        "u-1"
+      ],
+      "type": "adopted_by"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-2"
+      ],
+      "to": [
+        "Person",
+        "u-2"
+      ],
+      "type": "adopted_by"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-3"
+      ],
+      "to": [
+        "Person",
+        "u-2"
+      ],
+      "type": "adopted_by"
+    },
+    {
+      "from": [
+        "Outcome",
+        "O-6"
+      ],
+      "to": [
+        "Person",
+        "u-1"
+      ],
+      "type": "adopted_by"
+    }
+  ],
+  "map": {
+    "at": [
+      {
+        "fields": [
+          31,
+          32,
+          33
+        ],
+        "item": [
+          "Term",
+          "api-client"
+        ],
+        "line": 30,
+        "source": 2
+      },
+      {
+        "fields": [
+          8,
+          9,
+          10
+        ],
+        "item": [
+          "Term",
+          "bookmark"
+        ],
+        "line": 7,
+        "source": 2
+      },
+      {
+        "fields": [
+          26,
+          27,
+          28
+        ],
+        "item": [
+          "Term",
+          "bookmark-service"
+        ],
+        "line": 25,
+        "source": 2
+      },
+      {
+        "fields": [
+          13,
+          14,
+          15,
+          17
+        ],
+        "item": [
+          "Term",
+          "collection"
+        ],
+        "line": 12,
+        "source": 2
+      },
+      {
+        "fields": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "item": [
+          "Term",
+          "private-collection"
+        ],
+        "line": 19,
+        "source": 2
+      },
+      {
+        "fields": [
+          36,
+          37,
+          38,
+          39
+        ],
+        "item": [
+          "Term",
+          "tag"
+        ],
+        "line": 35,
+        "source": 2
+      },
+      {
+        "fields": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "item": [
+          "Requirement",
+          "R-1"
+        ],
+        "line": 43,
+        "source": 2
+      },
+      {
+        "fields": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "item": [
+          "Requirement",
+          "R-2"
+        ],
+        "line": 56,
+        "source": 2
+      },
+      {
+        "fields": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "item": [
+          "Requirement",
+          "R-3"
+        ],
+        "line": 69,
+        "source": 2
+      },
+      {
+        "fields": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "item": [
+          "Requirement",
+          "R-4"
+        ],
+        "line": 80,
+        "source": 2
+      },
+      {
+        "fields": [
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102
+        ],
+        "item": [
+          "Requirement",
+          "R-5"
+        ],
+        "line": 92,
+        "source": 2
+      },
+      {
+        "fields": [
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113
+        ],
+        "item": [
+          "Requirement",
+          "R-6"
+        ],
+        "line": 104,
+        "source": 2
+      },
+      {
+        "fields": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ],
+        "item": [
+          "Requirement",
+          "R-7"
+        ],
+        "line": 115,
+        "source": 2
+      },
+      {
+        "fields": [
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140
+        ],
+        "item": [
+          "Requirement",
+          "R-8"
+        ],
+        "line": 131,
+        "source": 2
+      },
+      {
+        "fields": [
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150
+        ],
+        "item": [
+          "Requirement",
+          "R-9"
+        ],
+        "line": 143,
+        "source": 2
+      },
+      {
+        "fields": [
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "item": [
+          "Requirement",
+          "R-10"
+        ],
+        "line": 153,
+        "source": 2
+      },
+      {
+        "fields": [
+          167,
+          168,
+          169
+        ],
+        "item": [
+          "Scenario",
+          "S-1"
+        ],
+        "line": 166,
+        "source": 2
+      },
+      {
+        "fields": [
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179
+        ],
+        "item": [
+          "Scenario",
+          "S-2"
+        ],
+        "line": 171,
+        "source": 2
+      },
+      {
+        "fields": [
+          182,
+          183,
+          184,
+          185
+        ],
+        "item": [
+          "Scenario",
+          "S-3"
+        ],
+        "line": 181,
+        "source": 2
+      },
+      {
+        "fields": [
+          5
+        ],
+        "item": [
+          "Person",
+          "u-1"
+        ],
+        "line": 4,
+        "source": 0
+      },
+      {
+        "fields": [
+          8
+        ],
+        "item": [
+          "Person",
+          "u-2"
+        ],
+        "line": 7,
+        "source": 0
+      },
+      {
+        "fields": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "item": [
+          "Outcome",
+          "O-1"
+        ],
+        "line": 6,
+        "source": 1
+      },
+      {
+        "fields": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "item": [
+          "Outcome",
+          "O-2"
+        ],
+        "line": 13,
+        "source": 1
+      },
+      {
+        "fields": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "item": [
+          "Outcome",
+          "O-3"
+        ],
+        "line": 20,
+        "source": 1
+      },
+      {
+        "fields": [
+          28,
+          29,
+          30
+        ],
+        "item": [
+          "Outcome",
+          "O-4"
+        ],
+        "line": 27,
+        "source": 1
+      },
+      {
+        "fields": [
+          34,
+          35,
+          36
+        ],
+        "item": [
+          "Outcome",
+          "O-5"
+        ],
+        "line": 33,
+        "source": 1
+      },
+      {
+        "fields": [
+          40,
+          41,
+          42,
+          43
+        ],
+        "item": [
+          "Outcome",
+          "O-6"
+        ],
+        "line": 39,
+        "source": 1
+      },
+      {
+        "fields": [
+          47,
+          48,
+          49
+        ],
+        "item": [
+          "Outcome",
+          "O-7"
+        ],
+        "line": 46,
+        "source": 1
+      },
+      {
+        "fields": [
+          54,
+          55,
+          55,
+          56
+        ],
+        "item": [
+          "rank",
+          "Outcome"
+        ],
+        "line": 53,
+        "source": 1
+      }
+    ],
+    "sources": [
+      {
+        "file": "examples/bookmarks/people.veral",
+        "hash": "h2:e1f033913238e520e71ccad99cd16e33abf893e2f11c357e7aafdc8f7c6dee0e"
+      },
+      {
+        "file": "examples/bookmarks/outcomes.veral",
+        "hash": "h2:38c26be761c0ab43c462a3d7b01a7310d6de2981b0d25dd43b9efe9761dd49ee"
+      },
+      {
+        "file": "examples/bookmarks/requirements.veral",
+        "hash": "h2:4eef4519a6b6a5340f7b8547aee35aaca4a5b40b1a9964347fd7e9fdbbcbfb70"
+      }
+    ]
+  },
+  "not_checked": [
+    "requirements agreeing with each other",
+    "slot text matching the glossary",
+    "scenarios fitting their requirement",
+    "meaning per pattern"
+  ],
+  "produced_by": {
+    "tool": "veral",
+    "version": "0.2.0"
+  },
+  "schema_hash": "h2:f7e33ed225f42b9b78d79ccf4797f53faf524361ecb73c3a1b1d98c2c0e4e095",
+  "spec": "bookmarks"
+}

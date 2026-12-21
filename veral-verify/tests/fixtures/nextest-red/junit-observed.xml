@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="10" skipped="0" failures="9" errors="0" uuid="60b8cd13-7f0c-4631-8ceb-dead7f853c60" timestamp="2026-12-04T17:36:25.409-06:00" time="0.033">
+    <testsuite name="nextest-red::scenarios" tests="10" skipped="0" errors="0" failures="9">
+        <testcase name="cases::fails_by_assert_in_helper" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.409-06:00" time="0.007">
+            <failure message="thread &apos;cases::fails_by_assert_in_helper&apos; (42348436) panicked at tests/scenarios/helper.rs:2:5" type="test failure with exit code 101">thread &apos;cases::fails_by_assert_in_helper&apos; (42348436) panicked at tests/scenarios/helper.rs:2:5:
+helper message
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_assert_in_helper ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_assert_in_helper
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_assert_in_helper&apos; (42348436) panicked at tests/scenarios/helper.rs:2:5:
+helper message
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_assert_eq" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.409-06:00" time="0.007">
+            <failure message="thread &apos;cases::fails_by_assert_eq&apos; (42348435) panicked at tests/scenarios/cases.rs:10:5" type="test failure with exit code 101">thread &apos;cases::fails_by_assert_eq&apos; (42348435) panicked at tests/scenarios/cases.rs:10:5:
+assertion `left == right` failed
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_assert_eq ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_assert_eq
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_assert_eq&apos; (42348435) panicked at tests/scenarios/cases.rs:10:5:
+assertion `left == right` failed
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_assert_with_message" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.418-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_assert_with_message&apos; (42348441) panicked at tests/scenarios/cases.rs:16:5" type="test failure with exit code 101">thread &apos;cases::fails_by_assert_with_message&apos; (42348441) panicked at tests/scenarios/cases.rs:16:5:
+Placeholder message
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_assert_with_message ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_assert_with_message
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_assert_with_message&apos; (42348441) panicked at tests/scenarios/cases.rs:16:5:
+Placeholder message
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_assert_without_message" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.418-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_assert_without_message&apos; (42348442) panicked at tests/scenarios/cases.rs:22:5" type="test failure with exit code 101">thread &apos;cases::fails_by_assert_without_message&apos; (42348442) panicked at tests/scenarios/cases.rs:22:5:
+assertion failed: x &gt; 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_assert_without_message ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_assert_without_message
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_assert_without_message&apos; (42348442) panicked at tests/scenarios/cases.rs:22:5:
+assertion failed: x &gt; 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_caught_assert_then_stub" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.424-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_caught_assert_then_stub&apos; (42348447) panicked at tests/scenarios/cases.rs:54:5" type="test failure with exit code 101">thread &apos;cases::fails_by_caught_assert_then_stub&apos; (42348447) panicked at tests/scenarios/cases.rs:54:5:
+Placeholder late panic</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_caught_assert_then_stub ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_caught_assert_then_stub
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_caught_assert_then_stub&apos; (42348447) panicked at tests/scenarios/cases.rs:52:9:
+assertion `left == right` failed
+  left: 5
+ right: 6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread &apos;cases::fails_by_caught_assert_then_stub&apos; (42348447) panicked at tests/scenarios/cases.rs:54:5:
+Placeholder late panic
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_bare_panic" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.424-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_bare_panic&apos; (42348448) panicked at tests/scenarios/cases.rs:27:5" type="test failure with exit code 101">thread &apos;cases::fails_by_bare_panic&apos; (42348448) panicked at tests/scenarios/cases.rs:27:5:
+Placeholder bare panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_bare_panic ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_bare_panic
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_bare_panic&apos; (42348448) panicked at tests/scenarios/cases.rs:27:5:
+Placeholder bare panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_stub_then_caught_assert" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.430-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_stub_then_caught_assert&apos; (42348453) panicked at tests/scenarios/cases.rs:46:5" type="test failure with exit code 101">thread &apos;cases::fails_by_stub_then_caught_assert&apos; (42348453) panicked at tests/scenarios/cases.rs:46:5:
+assertion `left == right` failed
+  left: 3
+ right: 4</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_stub_then_caught_assert ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_stub_then_caught_assert
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_stub_then_caught_assert&apos; (42348453) panicked at tests/scenarios/cases.rs:44:9:
+Placeholder early panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread &apos;cases::fails_by_stub_then_caught_assert&apos; (42348453) panicked at tests/scenarios/cases.rs:46:5:
+assertion `left == right` failed
+  left: 3
+ right: 4
+</system-err>
+        </testcase>
+        <testcase name="cases::fails_by_panic_that_imitates_an_assertion" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.430-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_panic_that_imitates_an_assertion&apos; (42348454) panicked at tests/scenarios/cases.rs:32:5" type="test failure with exit code 101">thread &apos;cases::fails_by_panic_that_imitates_an_assertion&apos; (42348454) panicked at tests/scenarios/cases.rs:32:5:
+assertion: Placeholder imitation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_panic_that_imitates_an_assertion ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_panic_that_imitates_an_assertion
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_panic_that_imitates_an_assertion&apos; (42348454) panicked at tests/scenarios/cases.rs:32:5:
+assertion: Placeholder imitation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="cases::passes" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.436-06:00" time="0.006"/>
+        <testcase name="cases::fails_by_unwrap" classname="nextest-red::scenarios" timestamp="2026-12-04T17:36:25.436-06:00" time="0.006">
+            <failure message="thread &apos;cases::fails_by_unwrap&apos; (42348459) panicked at tests/scenarios/cases.rs:38:11" type="test failure with exit code 101">thread &apos;cases::fails_by_unwrap&apos; (42348459) panicked at tests/scenarios/cases.rs:38:11:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test cases::fails_by_unwrap ... FAILED
+
+failures:
+
+failures:
+    cases::fails_by_unwrap
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;cases::fails_by_unwrap&apos; (42348459) panicked at tests/scenarios/cases.rs:38:11:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

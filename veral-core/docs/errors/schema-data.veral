@@ -1,0 +1,3 @@
+# The data file of the schema error cases. A faulty schema is reported alone, so nothing here is checked.
+Thing t-1
+    label      Placeholder text.

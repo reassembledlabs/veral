@@ -1,0 +1,19 @@
+error: syntax
+  syntax-orphan.veral:2:5
+  A field line needs a block header above it.
+
+  2 |     word       one
+    |     ^^^^^^^^^^^^^^
+
+  Expected: a block header such as `<Class> <id>`, then field lines under it.
+
+error: syntax
+  syntax-orphan.veral:5:1
+  The indent is 6 spaces; a line starts with 0, 4 or 8 spaces.
+
+  5 |       word       two
+    | ^^^^^^
+
+  Expected: 0 spaces for a block header or a declaration, 4 for a field line, 8 for a continuation line.
+
+2 problems in 1 file.

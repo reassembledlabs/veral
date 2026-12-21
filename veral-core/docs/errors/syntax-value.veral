@@ -1,0 +1,8 @@
+# syntax: a field line with no value. The parser stops at its first fault, and the next fault, a tab, is reported as well.
+Term t-1
+    word
+    kind       thing
+    meaning    A placeholder meaning.
+
+Term t-2
+	word       two

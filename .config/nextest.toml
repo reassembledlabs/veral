@@ -1,0 +1,12 @@
+# A test that hangs fails instead of hanging. The longest test of the suite takes a few seconds; a test that is still
+# running after 30 s is flagged and one that passes 60 s is killed, and counts as a failure.
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+# The profile of a Rust root of veral-verify (veral-verify/FORMATS.md, section 9): a test is never rerun (R-20), and the JUnit file
+# that `veral run` reads is written to target/nextest/scenarios/junit.xml.
+[profile.scenarios]
+retries = 0
+
+[profile.scenarios.junit]
+path = "junit.xml"

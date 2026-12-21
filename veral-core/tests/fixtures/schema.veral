@@ -1,0 +1,48 @@
+enum TermKind: thing | state | event | action | relation
+enum Status: draft | approved | retired
+enum EarsPattern: ubiquitous | event | state | unwanted | optional | complex
+enum Obligation: shall | should | may
+
+class Term
+    id          identifier
+    word        text
+    kind        TermKind
+    meaning     text
+    broader?    Term
+    see_also*   Term
+
+class Requirement
+    id           identifier /R-[0-9]+/
+    title?       text
+    pattern      EarsPattern
+    system       Term
+    obligation   Obligation
+    when?        text
+    while?       text
+    if?          text
+    where?       text
+    response     text
+    status       Status
+    owner?       text
+    approved_by? text
+    approved_at? text
+    uses+        Term
+    waiver?      text
+    source?      text
+
+class Scenario
+    id          identifier /S-[0-9]+/
+    verifies+   Requirement
+    given*      text
+    when        text
+    then+       text
+
+slots Requirement by pattern: when | while | if | where
+    ubiquitous  none
+    event       when
+    state       while
+    unwanted    if
+    optional    where
+    complex     at least 2
+
+rule Requirement: if status = approved then referenced by Scenario.verifies or waiver not empty

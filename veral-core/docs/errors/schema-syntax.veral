@@ -1,0 +1,3 @@
+# A schema line the grammar does not read: a misspelled keyword. The parser stops at the first line it cannot read.
+clas Thing
+    id         identifier

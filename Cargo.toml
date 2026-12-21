@@ -1,0 +1,52 @@
+[workspace]
+members = [".", "veral-core", "veral-verify"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+publish = false
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/reassembledlabs/veral"
+repository = "https://github.com/reassembledlabs/veral"
+
+[workspace.lints.rust]
+warnings = "deny"
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[package]
+name = "veral"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Veral: check structured requirements and verify that bound tests prove them."
+
+[[bin]]
+name = "veral"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+veral-core = { path = "veral-core" }
+veral-verify = { path = "veral-verify" }
+
+[dev-dependencies]
+serde_json = "1"
+sha2 = "0.11"
+
+[lints]
+workspace = true
+
+[profile.release]
+strip = true

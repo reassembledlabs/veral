@@ -1,0 +1,1 @@
+rule Goal: if stage = done then referenced by Task.serves or reason not empty

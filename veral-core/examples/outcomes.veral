@@ -1,0 +1,19 @@
+# The outcomes of the worked example, and their tiers. Every why and evidence here is a SAMPLE, never a real reason; a why you have
+# not written yet reads `TODO(someone): the why in your words` and the standing is `unwritten`.
+
+Outcome O-1
+    why        SAMPLE: a stated outcome A
+    standing   adopted
+    written_by human
+    adopted_by u-1
+    evidence   SAMPLE: evidence A
+
+Outcome O-2
+    why        SAMPLE: a stated outcome B
+    standing   proposed
+    written_by agent
+
+# One block for the class, in one file. Reprioritising means moving an id between lines; tier numbers may skip.
+rank Outcome
+    1  O-1
+    2  O-2

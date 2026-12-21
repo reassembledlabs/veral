@@ -1,0 +1,2 @@
+class Term
+    id    identifier /R-[0-9]+

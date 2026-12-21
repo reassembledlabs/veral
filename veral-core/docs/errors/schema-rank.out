@@ -1,0 +1,28 @@
+error: syntax
+  schema-rank.veral:11:39
+  The field `other` of Item is not a reference, so a rule cannot go through it.
+
+  11 | rule Item: if level = high then every other has level = high
+     |                                       ^^^^^
+
+  Expected: a field whose type is a class.
+
+error: syntax
+  schema-rank.veral:12:14
+  The field `tag` of Item is not a single required value, so a rank cannot go by it.
+
+  12 | rank Item by tag: allow low, require high
+     |              ^^^
+
+  Expected: a field with no mark.
+
+error: syntax
+  schema-rank.veral:13:6
+  The class Item already has a rank (line 12).
+
+  13 | rank Item by level: allow low high
+     |      ^^^^
+
+  Expected: one rank for each class.
+
+3 problems in 1 file.

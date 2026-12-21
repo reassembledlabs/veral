@@ -1,0 +1,122 @@
+# The requirements of a small command-line tool, `countdown`, a timer that counts down from a duration.
+# Check it:  veral check ../schema.veral people.veral outcomes.veral requirements.veral
+# Read it:   veral show  ../schema.veral people.veral outcomes.veral requirements.veral
+
+# ---- the glossary ----
+
+Term countdown
+    word       countdown
+    kind       thing
+    meaning    The command-line tool that counts down from a duration.
+
+Term duration
+    word       duration
+    kind       thing
+    meaning    A length of time that the user gives when starting the tool. The tool counts it
+        down to zero.
+
+Term alarm
+    word       alarm
+    kind       action
+    meaning    A sound that the tool makes when the time runs out.
+
+Term expiry
+    word       expiry
+    kind       event
+    meaning    The moment when the time left reaches zero.
+
+Term remaining
+    word       time left
+    kind       relation
+    meaning    The link from a running countdown to the part of its duration that has not passed.
+
+# ---- the requirements ----
+
+Requirement R-1
+    pattern    ubiquitous
+    system     countdown
+    obligation shall
+    response   show the time left in minutes and seconds.
+    status     approved
+    uses       countdown
+    uses       remaining
+    serves     O-1
+
+Requirement R-2
+    pattern    event
+    system     countdown
+    obligation shall
+    when       the user starts the tool with a duration
+    response   count down from that duration and print the time left every second.
+    status     approved
+    uses       countdown
+    uses       duration
+    serves     O-2
+
+Requirement R-3
+    pattern    unwanted
+    system     countdown
+    obligation shall
+    if         the user gives a duration of zero or less
+    response   refuse to start and say that the duration must be more than zero.
+    status     approved
+    uses       countdown
+    uses       duration
+    serves     O-1
+    serves     O-2
+
+Requirement R-4
+    pattern    optional
+    system     countdown
+    obligation may
+    where      the user asks for an alarm
+    response   ring the alarm when the time runs out
+        and stop it when the user presses any key.
+    status     draft
+    uses       countdown
+    uses       alarm
+    uses       expiry
+    serves     O-3
+
+Requirement R-5
+    pattern    complex
+    system     countdown
+    obligation should
+    while      the countdown is paused
+    when       the user presses the resume key
+    response   go on from the time that was left.
+    status     draft
+    uses       countdown
+    uses       remaining
+    serves     O-1
+
+Requirement R-6
+    pattern    state
+    system     countdown
+    obligation shall
+    while      the countdown is running
+    response   keep the time left on one line of the screen.
+    status     retired
+    uses       countdown
+    uses       remaining
+    serves     O-1
+
+# ---- the scenarios ----
+
+Scenario S-1
+    verifies   R-1
+    given      The countdown has been running for a while.
+    when       The user looks at the screen.
+    then       The time left is shown in minutes and seconds.
+
+Scenario S-2
+    verifies   R-2
+    when       The user starts the tool with a duration of Placeholder duration A.
+    then       The time left is printed every second.
+    then       The count stops at zero.
+
+Scenario S-3
+    verifies   R-3
+    when       The user starts the tool with a duration of zero.
+    then       The tool refuses to start.
+    then       The message says that the duration must be more than zero.

@@ -1,0 +1,31 @@
+error: rule-failed
+  rank-blocks.veral:23:1
+  O-1 is adopted but sits in no tier of `rank Outcome`; add it to a tier line.
+
+  23 | Outcome O-1
+     | ^^^^^^^^^^^
+
+error: syntax
+  rank-blocks.veral:41:5
+  `one` is not a tier number.
+
+  41 |     one O-1
+     |     ^^^
+
+  Expected: a whole number from 1, as in `1  O-1 O-4`.
+
+error: repeated-field
+  rank-blocks.veral:43:5
+  Tier 2 is written twice in `rank Outcome`; put its ids on one line.
+
+  43 |     2  O-3
+     |     ^
+
+error: repeated-field
+  rank-blocks.veral:45:1
+  There is more than one `rank Outcome` block; the first is at line 40 of rank-blocks.veral. Keep one block.
+
+  45 | rank Outcome
+     | ^^^^^^^^^^^^
+
+4 problems in 1 file.

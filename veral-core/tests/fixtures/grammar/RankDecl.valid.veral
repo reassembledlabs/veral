@@ -1,0 +1,7 @@
+enum Pick: aa | ab | ac
+
+class Item
+    id      identifier
+    chosen  Pick
+
+rank Item by chosen: allow aa ab, require aa

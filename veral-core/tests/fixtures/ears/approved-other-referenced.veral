@@ -1,0 +1,20 @@
+Requirement R-1
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response A.
+    status     approved
+    uses       term-a
+
+Requirement R-2
+    pattern    ubiquitous
+    system     term-a
+    obligation shall
+    response   Placeholder response B.
+    status     draft
+    uses       term-a
+
+Scenario S-1
+    verifies   R-2
+    when       Placeholder trigger A.
+    then       Placeholder outcome A.

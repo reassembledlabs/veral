@@ -1,0 +1,11 @@
+Item i1
+    pick    ac
+
+Item i2
+    pick    zzzzzz
+
+Item i3
+    mode    alpxx
+
+Item i4
+    mode    alxxx

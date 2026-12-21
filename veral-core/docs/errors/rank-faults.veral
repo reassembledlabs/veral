@@ -1,0 +1,43 @@
+# The faults of a rank block. This file stands alone: it holds the outcomes and the one rank block of its run.
+
+Person u-1
+    role       TODO(someone): the role of this person
+
+Term service
+    word       service
+    kind       thing
+    meaning    A placeholder meaning.
+
+Requirement R-1
+    pattern    ubiquitous
+    system     service
+    obligation shall
+    response   do something.
+    status     draft
+    uses       service
+    serves     O-1
+    serves     O-2
+
+Outcome O-1
+    why        SAMPLE: a stated outcome A
+    standing   adopted
+    written_by human
+    adopted_by u-1
+
+# adopted, and left out of every tier below
+Outcome O-2
+    why        SAMPLE: a stated outcome B
+    standing   adopted
+    written_by human
+    adopted_by u-1
+
+# retired: a value that may not be ranked
+Outcome O-3
+    why        SAMPLE: a stated outcome C
+    standing   retired
+    written_by human
+
+rank Outcome
+    1  O-1 O-1
+    3  O-3
+    2  O-9

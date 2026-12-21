@@ -1,0 +1,5 @@
+# A pinned stable Rust builds, tests and lints every crate here. The pin is one fixed version so that everyone builds the same
+# code with the same compiler; a bump is a deliberate change.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]

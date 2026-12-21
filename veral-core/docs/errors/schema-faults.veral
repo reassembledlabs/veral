@@ -1,0 +1,19 @@
+# A schema with faults. A faulty schema is reported alone: the data is not checked against it.
+enum Size: small | large
+enum Size: huge | tiny
+
+class Thing
+    label      text
+
+class Holder
+    id         identifier
+    thing      Gadget
+    size       Size
+    size       Size
+
+class Shape
+    id         identifier /S-[a-/
+
+rule Holder: if size = medium then label not empty
+rule Holder: if size = small then referenced by Thing.label or size not empty
+summary Holder by id
