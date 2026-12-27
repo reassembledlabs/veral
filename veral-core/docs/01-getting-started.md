@@ -5,8 +5,8 @@ person reviewing a long list would miss: a reference to something that does not 
 has none, a goal that nobody has named as adopted. It does not judge whether a requirement is good. [Chapter 10](10-what-a-pass-promises.md)
 says exactly what a pass does and does not mean.
 
-Three words you will see at once: a **requirement** says what the system shall do; a **scenario** is a concrete case that shows a
-requirement is true; an **outcome** is a goal that requirements serve, and it is **adopted** when a named person has claimed it.
+Three words you will see at once: a **requirement** says what the system shall do; a **scenario** is a concrete case that illustrates the
+expected behaviour; an **outcome** is a goal that requirements serve, and it is **adopted** when a named person has claimed it.
 A requirement that is `approved` must have a scenario, or a **waiver**, a line that states why it has none. The
 [README](../README.md#what-you-write) shows a real requirement and scenario, and chapters 2 to 4 explain them.
 
@@ -24,7 +24,7 @@ From the root of the repository (the folder that holds `Cargo.toml` and `veral-c
 `veral-core` folder:
 
 ```shell
-cargo install --path .
+cargo install --locked --path .
 cd veral-core
 ```
 

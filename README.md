@@ -1,81 +1,85 @@
 # Veral
 
-**Check structured requirements and verify that bound tests actually prove them.**
+**Catch changes to accepted tests even when CI stays green.**
 
-*(From Latin `ver-`, true. Built by [Reassembled Labs](https://reassembledlabs.com).)*
+[![Linux CI](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml/badge.svg)](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licence)
 
-AI coding agents made generating code and tests cheap. They also made it easy to end up with a green test suite that tests something other than what you asked for—or a specification that silently drifted from the codebase.
+A reused password reset link must be refused **and** leave the password unchanged.
+Delete the assertion that checks the password. Both tests still run and pass.
+What would tell a reviewer that the second obligation lost its check?
 
-**Veral** is a single Rust CLI that closes the loop between human-owned intent, structured requirements, and real test runs:
+Veral links structured requirements to scenario tests. It compares the current test file
+and claimed test IDs with the accepted binding. In this example, `veral verify --strict`
+reports `judge-changed` and exits **1**.
 
-1. **Write & check requirements (`*.veral`):** Plain, indentation-based files checked against a schema (`Term` glossary, EARS requirement slots, human-adopted `Outcome` gates, and `Scenario` links). Every requirement compiles to a deterministic, content-hashed artifact (`veral-spec/1`).
-2. **Bind & verify against tests:** Scaffold test stubs, run your test suite against a deterministic tree fingerprint, require red-then-green assertion evidence, lock accepted bindings in an append-only event log, and fail CI the moment a requirement, glossary term, test file, or harness drifts.
+## Try it from the repository root
 
----
-
-## Quick look
-
-```shell
-# 1. Check requirements, render plain-English sentences, lint wording, and emit hashes
-cd veral-core
-veral check examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral
-veral show  examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral
-veral lint  examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral
-veral emit  examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral \
-  --out spec.json --spec password-reset
-```
-
-Then, in a repository configured with your own `veral.config.veral` and test root (for example `root-a`; see [`veral-verify/README.md`](veral-verify/README.md)), using the `spec.json` emitted in step 1:
+On macOS or Linux, use Bash, Git, Rust 1.99.1 with Cargo (pinned for [rustup](https://rustup.rs/))
+and [cargo-nextest](https://nexte.st/docs/installation/) (tested with 0.9.152).
 
 ```shell
-# 2. Scaffold scenario stubs, record red/green runs against a tree fingerprint, accept, and verify
-veral stubs  <veral.config.veral> <root> spec.json
-veral run    <veral.config.veral> <root> spec.json records -- cargo nextest run
-veral accept <veral.config.veral> <root> spec.json S-1 locks records records/green.json tdd --red records/red.json --by you
-veral verify <veral.config.veral> spec.json records locks verdict.jsonl --strict
+scripts/demo.sh
 ```
 
-When something changes later, `veral verify` tells you *exactly* what broke—`stale-requirement`, `stale-scenario`, `judge-changed`, `harness-changed`, `unproven`, `failing`, `not-run`, or `orphan`—rather than letting a stale green build slip past.
+Watch for `S-2 app: bound`, then **2 passed** again, then `S-2 app: hole judge-changed`.
+The script checks the expected exit and returns 0 on success. It builds from source,
+creates a temporary Git repository and removes it on exit. The first build may download dependencies.
 
----
+[Follow the commands](veral-verify/README.md) · [Read the tests](examples/reset/s_2.rs) ·
+[Inspect the config](examples/reset/veral.config.veral) · [Write a requirement](veral-core/docs/01-getting-started.md)
 
-## Workspace layout
+## What a green result means
 
-| Crate | Role | Start here |
-|---|---|---|
-| **`veral`** (root) | Single unified CLI binary (`veral check\|show\|lint\|emit\|stubs\|run\|red\|accept\|verify\|...`) | `cargo install --path .` |
-| **`veral-core`** | Language parser, schema validator, EARS renderer, linter, and `veral-spec/1` emitter | [`veral-core/README.md`](veral-core/README.md) · [User guide](veral-core/docs/README.md) · [`SPEC.md`](veral-core/SPEC.md) |
-| **`veral-verify`** | Tree fingerprinting, stub generation, test runner & Rust/JUnit adapter, acceptance lock/events, and `verify` | [`veral-verify/README.md`](veral-verify/README.md) · [`FORMATS.md`](veral-verify/FORMATS.md) |
+A test runner checks the assertions that are still there. Veral also checks which
+version of the test was accepted, what it was linked to, and which results belong to
+the current source tree. Even a comment edit can trigger review. A weak test can
+still be accepted. Veral cannot determine whether a test captures the meaning of a
+requirement, authenticate the name supplied to `--by`, or establish that a human
+reviewed adequate evidence. Protect the tests, configuration, locks and events in code review.
 
-### Engineering discipline
-- **Three external dependencies** across the entire workspace (`regex`, `serde_json`, `sha2`).
-- **`unsafe_code = "forbid"`**, `clippy::pedantic = "deny"`, `missing_docs = "deny"`, and offline `cargo-deny` advisory/license checks.
-- **`scripts/breach-demos.sh`** breaks each guarded rule in a temporary copy and proves that the test named for that rule actually fails.
+## Check requirements without a test runner
 
-### What a pass does *not* prove
-Veral is explicit about its boundaries. A green `veral check` does not prove that two requirements agree with each other or that prose matches the glossary outside `system`/`uses`. `veral verify` records the name passed to `--by` but does not authenticate human identity on its own; keep lock and event files under normal repository review. See [Chapter 10: What a pass promises, and what it does not](veral-core/docs/10-what-a-pass-promises.md) and [`veral-verify/FORMATS.md`](veral-verify/FORMATS.md).
-
----
-
-## Build and test
-
-Requires Rust 1.99 or newer (`rust-toolchain.toml` pins the stable release) and `git`.
+Install the CLI from the checkout with `cargo install --locked --path .`.
+With Cargo's bin directory on your PATH, run this from the repository root in Bash.
 
 ```shell
-cargo install --path .
-cargo test --workspace
+(
+  set -e
+  mkdir -p target
+  cd veral-core
+  set -- examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral
+  veral check "$@"
+  veral show "$@"
+  veral emit "$@" --out ../target/password-reset.json --spec password-reset
+)
 ```
 
-Run every repository gate (format, clippy, nextest, and offline `cargo-deny`):
+`check` validates structure and references. `show` renders the EARS sentences.
+`emit` writes a deterministic `veral-spec/1` artifact with item hashes.
+For a separate wording review, this example deliberately produces **six findings (exit 1)**.
+Five approved requirements lack a source, and R-3 exceeds 25 words.
 
 ```shell
-scripts/check.sh all
+(cd veral-core && veral lint examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral)
 ```
 
-Individual gates: `scripts/check.sh format`, `lint`, `tests`, or `deny`. To verify the breach demos: `scripts/breach-demos.sh --list` or `scripts/breach-demos.sh --group <name>`.
+## Where to go next
 
----
+| Goal | Start here |
+|---|---|
+| Define terms, outcomes, requirements and scenarios | [Language guide](veral-core/docs/README.md) · [Examples](veral-core/README.md) · [Language specification](veral-core/SPEC.md) |
+| Connect a Rust project to cargo-nextest and its JUnit output | [Verification guide](veral-verify/README.md) · [Record formats and exit codes](veral-verify/FORMATS.md) |
+| Understand the limits | [What a pass promises](veral-core/docs/10-what-a-pass-promises.md) · [Draft binder pilot](veral-core/specs/toolchain/README.md) |
+| Build or report friction | [Contributing and quality gates](CONTRIBUTING.md) · [Issues](https://github.com/reassembledlabs/veral/issues) |
+
+The `veral` binary unifies `veral-core` and `veral-verify`. Requirements can describe any
+system. The implemented test adapter is Rust with cargo-nextest JUnit.
+The workspace forbids unsafe Rust and uses three direct external dependencies
+(`regex`, `serde_json` and `sha2`).
+
+Built by [Reassembled Labs](https://www.reassembledlabs.com).
 
 ## Licence
 
-Dual-licensed under **MIT** or **Apache-2.0**, at your option: [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE).
+Choose [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).

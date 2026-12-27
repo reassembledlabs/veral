@@ -1,5 +1,5 @@
 //! The unified `veral` CLI: check, render, lint, and compile structured requirements,
-//! and verify that bound tests prove them.
+//! and detect changes to accepted scenario tests.
 use std::io::Write;
 use std::process::ExitCode;
 
@@ -7,7 +7,7 @@ use std::process::ExitCode;
 const USAGE: &str = "\
 usage: veral <command> [args...]
 
-Veral — check structured requirements and verify that bound tests prove them.
+Veral — check structured requirements and detect changes to accepted scenario tests.
 
 Requirements:
   veral check <schema> <data>... [--format text|json]
@@ -24,6 +24,8 @@ Verification:
   veral verify <config> <spec.json> <record folder> <lock folder> <verdict file> [--strict]
   veral fingerprint <config> <root> <record folder>
   veral read <spec|lock|run-record|events|approval|implements|config> <file>
+
+Use absolute record folders. TDD requires --red, --red-commit and --repo.
 
 Options:
   -h, --help      Print this help

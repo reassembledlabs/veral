@@ -89,9 +89,12 @@ What moves what:
 veral lint examples/schema.veral examples/people.veral examples/outcomes.veral examples/password-reset.veral
 ```
 
+This example exits 1 with six findings. Five approved requirements lack a `source` line and R-3 has 26 words.
+
 `veral lint` checks the approved requirements (all of them with `--all`) for what a tool can check: the derived sentence has at most
 25 words, it holds none of `should`, `may`, `etc.`, `properly` and `as needed` as whole words, the obligation is `shall`, and the
-requirement has a `source` line. It prints one line for each finding and a count, and exits with 1 when there is a finding:
+requirement has a `source` line. It prints one line for each finding and a count, and exits with 1 when there is a finding.
+The smaller `nosource.veral` fixture gives this output.
 
 ```text
 nosource.veral:1: R-5: there is no source line. Add one that says where the requirement comes from.

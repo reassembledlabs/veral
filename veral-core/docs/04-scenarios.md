@@ -1,7 +1,7 @@
 # 4. Scenarios and `verifies`
 
 A requirement says what the system shall do. A **scenario** is a concrete case that shows it: a starting situation, an action and
-what should be seen. Scenarios are how an approved requirement is shown to be true.
+what should be seen. A reviewer decides whether the scenario covers the requirement.
 
 ## A scenario
 
