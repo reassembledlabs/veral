@@ -745,7 +745,13 @@ fn links_of(file: &Path) -> Vec<String> {
 fn every_link_of_the_guide_goes_to_a_file_and_a_heading_that_exist() {
     let mut problems = Vec::new();
     let mut count = 0;
-    for file in guide_files() {
+    let mut files = guide_files();
+    for name in ["README.md", "docs/evaluating.md", "veral-verify/README.md"] {
+        let page = path("..").join(name);
+        assert!(page.is_file(), "missing {name}");
+        files.push(page);
+    }
+    for file in files {
         for target in links_of(&file) {
             if target.starts_with("http") {
                 continue;

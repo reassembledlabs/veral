@@ -4,9 +4,9 @@
 skims past: a name that does not exist, an approved requirement that nothing verifies, a goal that nobody has adopted. It does not
 judge whether a requirement is a good idea.
 
-This guide is for engineers with strong product management instincts who have never seen it. You can use it right now: build it,
-run one command on a small example, and read the result, all in [chapter 1](01-getting-started.md). Each chapter shows a small
-example before it explains it, so you can stop after any chapter and still have learned something that works.
+Start with [the password reset example](../../docs/evaluating.md) to see how a requirement leads to a reviewed test.
+To write your own, [chapter 1](01-getting-started.md) walks through installation and the first check.
+If you already have scenarios, [the verification guide](../../veral-verify/README.md) shows how to connect Rust tests.
 
 **Is it worth learning?** The section ["Why Veral, not a spreadsheet, a tracker or a linter"](../README.md#why-veral-not-a-spreadsheet-a-tracker-or-a-linter)
 in the README lists what it catches that a list of rows lets slip, each with a command you can run.

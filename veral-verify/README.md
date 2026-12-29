@@ -1,6 +1,7 @@
 # Binding tests with Veral
 
-Run `scripts/demo.sh` from the repository root with [these prerequisites](../README.md#try-it-from-the-repository-root).
+For the reasoning behind the two assertions, [follow the password reset decision](../docs/evaluating.md).
+To see the actual test runs, run `scripts/demo.sh` from the repository root with [these prerequisites](../README.md#try-it-from-the-repository-root).
 The [script](../scripts/demo.sh) is the executable walkthrough. It uses the
 [reset config](../examples/reset/veral.config.veral), [scenario tests](../examples/reset/s_2.rs)
 and [nextest profile](../.config/nextest.toml). Only the Rust adapter for cargo-nextest

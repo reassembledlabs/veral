@@ -5,13 +5,16 @@
 [![Linux CI](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml/badge.svg)](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licence)
 
-A reused password reset link must be refused **and** leave the password unchanged.
-Delete the assertion that checks the password. Both tests still run and pass.
-What would tell a reviewer that the second obligation lost its check?
+A password reset link must work only once. On a second attempt, the service
+must **refuse the request** and **leave the password unchanged**. A reviewer
+checks both assertions. Weeks later, someone removes the second assertion.
+Both tests still pass. The reviewer’s original concern has disappeared from CI.
 
-Veral links structured requirements to scenario tests. It compares the current test file
-and claimed test IDs with the accepted binding. In this example, `veral verify --strict`
-reports `judge-changed` and exits **1**.
+**Veral is a CLI for recording which tests a team accepted for a requirement
+and flagging when that evidence changes.** It gives the next reviewer a way
+to ask whether the tests still check what the team agreed to.
+
+[Explore the example without installing](docs/evaluating.md) · [Run the demo](#try-it-from-the-repository-root) · [Write a requirement](veral-core/docs/01-getting-started.md)
 
 ## Try it from the repository root
 
@@ -23,20 +26,28 @@ scripts/demo.sh
 ```
 
 Watch for `S-2 app: bound`, then **2 passed** again, then `S-2 app: hole judge-changed`.
-The script checks the expected exit and returns 0 on success. It builds from source,
-creates a temporary Git repository and removes it on exit. The first build may download dependencies.
+Strict verification exits **1** because the accepted test file changed. The script
+checks that exit and returns 0 on success. It builds from source, creates a temporary
+Git repository and removes it on exit. The first build may download dependencies.
 
-[Follow the commands](veral-verify/README.md) · [Read the tests](examples/reset/s_2.rs) ·
-[Inspect the config](examples/reset/veral.config.veral) · [Write a requirement](veral-core/docs/01-getting-started.md)
+[Follow the commands](veral-verify/README.md) · [Read the tests](examples/reset/s_2.rs) · [Inspect the config](examples/reset/veral.config.veral)
 
-## What a green result means
+## What gets accepted?
 
-A test runner checks the assertions that are still there. Veral also checks which
-version of the test was accepted, what it was linked to, and which results belong to
-the current source tree. Even a comment edit can trigger review. A weak test can
-still be accepted. Veral cannot determine whether a test captures the meaning of a
-requirement, authenticate the name supplied to `--by`, or establish that a human
-reviewed adequate evidence. Protect the tests, configuration, locks and events in code review.
+A team writes a **requirement** describing the behavior it wants. A **scenario**
+gives a concrete example of that behavior. In the [password reset example](veral-core/README.md#what-you-write),
+requirement R-5 covers the whole account. Scenario S-2 checks the password.
+Whether that example covers enough of the account is a decision for the team.
+
+When a reviewer accepts a set of tests for a scenario, Veral records that link
+as a **binding**. Later, it checks the requirement, scenario, test file and harness
+against the accepted versions and reads test results for the current source tree.
+That lets a developer or coding agent change the implementation while keeping
+the reviewed checks in place.
+
+Even a comment edit in the test file can trigger review. Veral cannot judge whether
+the tests capture the requirement, authenticate the name supplied to `--by`, or
+establish that a human reviewed adequate evidence. [See which changes trigger review](docs/evaluating.md#what-would-bring-this-back-to-review).
 
 ## Check requirements without a test runner
 
@@ -68,9 +79,10 @@ Five approved requirements lack a source, and R-3 exceeds 25 words.
 
 | Goal | Start here |
 |---|---|
+| Decide whether to adopt Veral | [Review tradeoffs](docs/evaluating.md#is-the-extra-review-worth-it) · [Draft binder pilot](veral-core/specs/toolchain/README.md) |
 | Define terms, outcomes, requirements and scenarios | [Language guide](veral-core/docs/README.md) · [Examples](veral-core/README.md) · [Language specification](veral-core/SPEC.md) |
 | Connect a Rust project to cargo-nextest and its JUnit output | [Verification guide](veral-verify/README.md) · [Record formats and exit codes](veral-verify/FORMATS.md) |
-| Understand the limits | [What a pass promises](veral-core/docs/10-what-a-pass-promises.md) · [Draft binder pilot](veral-core/specs/toolchain/README.md) |
+| Understand the limits | [What a pass promises](veral-core/docs/10-what-a-pass-promises.md) |
 | Build or report friction | [Contributing and quality gates](CONTRIBUTING.md) · [Issues](https://github.com/reassembledlabs/veral/issues) |
 
 The `veral` binary unifies `veral-core` and `veral-verify`. Requirements can describe any
