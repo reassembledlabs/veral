@@ -61,11 +61,11 @@ file, and `veral emit` runs every check first. I quote no result of that run her
 
 ## Use it right now
 
-Three commands put `veral` on your machine and take you to the folder the rest of this guide works from, starting at the root of
+Two commands put `veral` on your machine and take you to the folder the rest of this guide works from, starting at the root of
 your checkout of this repository:
 
 ```shell
-cargo install --path .
+cargo install --locked --path .
 cd veral-core
 ```
 
@@ -85,7 +85,7 @@ A long list of requirements goes wrong in quiet ways. `veral` looks for these:
 
 - **A name that does not exist.** A requirement says "the reset servce", and nobody notices the typo. `veral` points at it and
   suggests the name you probably meant.
-- **A requirement that nothing shows to be true.** It is marked approved, but has no scenario that verifies it and no stated
+- **An approved requirement without a scenario or waiver.** It is marked approved, but has no scenario that verifies it and no stated
   reason why not. `veral` finds it.
 - **A goal that nobody has claimed.** A requirement serves an outcome that no named person has adopted, or an outcome is adopted
   but nothing serves it. `veral check` finds the first and `veral lint` the second.
@@ -131,7 +131,7 @@ The words you will meet first:
 
 - A **requirement** says what the system shall do. You write it as parts (its `pattern`, `if`, `response` and so on), and `veral`
   builds the sentence from them.
-- A **scenario** is a concrete case that shows a requirement is true. Its `verifies` line names the requirement.
+- A **scenario** is a concrete case that illustrates the expected behaviour. Its `verifies` line names the requirement.
 - A requirement's **status** is `draft`, `approved` or `retired`. An approved one must have a scenario, or a **waiver**: a line
   that states why it has none.
 - An **outcome** is a goal that requirements are for. A requirement says which ones it **serves**. An outcome is **adopted** when a
@@ -152,7 +152,7 @@ newer (`rust-version` in the root `Cargo.toml`) and picks the stable one (`rust-
 **3. Build and install it.** From the root of the repository (the folder that holds `Cargo.toml` and `veral-core/`):
 
 ```shell
-cargo install --path .
+cargo install --locked --path .
 ```
 
 That puts a program called `veral` in Cargo's `bin` folder, which rustup normally puts on your path. If you would rather not

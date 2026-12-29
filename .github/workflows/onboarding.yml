@@ -1,0 +1,28 @@
+name: onboarding
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onboarding-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  walkthrough:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the tested nextest version
+        run: cargo install --locked cargo-nextest --version 0.9.152
+      - name: Check the README and real TDD demonstration
+        run: scripts/check-onboarding.sh
+      - name: Check the draft binder pilot
+        run: scripts/check-binder.sh

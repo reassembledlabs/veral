@@ -1,0 +1,32 @@
+Spec binder
+    schema     veral-core/examples/schema.veral
+    files      veral-core/examples/people.veral
+    files      veral-core/examples/outcomes.veral
+    files      veral-core/specs/toolchain/binder.veral
+    stubs      lines
+
+Root engine
+    spec       binder
+    language   rust
+    origin     existing
+    scenarios  veral-verify/tests/scenarios
+    tree       veral-verify/src
+    tree       veral-verify/schema
+    tree       veral-verify/tests/scenarios
+    tree       veral-verify/tests/common
+    tree       veral-core/src
+    tree       veral-core/Cargo.toml
+    tree       veral-verify/Cargo.toml
+    tree       Cargo.toml
+    tree       Cargo.lock
+    tree       rust-toolchain.toml
+    tree       .config/nextest.toml
+    harness    veral-verify/tests/scenarios
+    harness    veral-verify/tests/common
+    harness    veral-core/Cargo.toml
+    harness    veral-verify/Cargo.toml
+    harness    Cargo.toml
+    harness    Cargo.lock
+    harness    rust-toolchain.toml
+    harness    .config/nextest.toml
+    results    target/nextest/scenarios/junit.xml

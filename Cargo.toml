@@ -30,7 +30,7 @@ publish.workspace = true
 license.workspace = true
 homepage.workspace = true
 repository.workspace = true
-description = "Veral: check structured requirements and verify that bound tests prove them."
+description = "Veral: check structured requirements and detect changes to accepted scenario tests."
 
 [[bin]]
 name = "veral"

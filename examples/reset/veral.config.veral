@@ -1,0 +1,24 @@
+Spec reset
+    schema     schema.veral
+    files      people.veral
+    files      outcomes.veral
+    files      reset.veral
+    stubs      ids
+
+Root app
+    spec       reset
+    language   rust
+    origin     new
+    scenarios  tests/scenarios
+    tree       src
+    tree       tests
+    tree       Cargo.toml
+    tree       Cargo.lock
+    tree       .config
+    tree       rust-toolchain.toml
+    harness    tests
+    harness    Cargo.toml
+    harness    Cargo.lock
+    harness    .config
+    harness    rust-toolchain.toml
+    results    target/nextest/scenarios/junit.xml

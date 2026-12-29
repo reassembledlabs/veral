@@ -38,6 +38,8 @@ gate_tests() {
   [ -n "$run" ] && [ "$run" -gt 0 ] || fail "no tests ran (a gate must not pass by checking nothing)"
   if echo "$summary" | grep -qE '[1-9][0-9]* skipped'; then fail "tests were skipped"; fi
   echo "tests run: $run"
+  scripts/check-onboarding.sh || fail "README quick start or demo failed"
+  scripts/check-binder.sh || fail "draft binder scenarios failed"
 }
 
 # Licences, advisories, bans and sources, read offline from the local advisory database, which must not be older than the limit.

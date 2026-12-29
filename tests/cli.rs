@@ -220,6 +220,11 @@ fn help_and_version_exit_0_on_stdout_and_no_args_exits_2() {
         assert!(out.contains("usage: veral <command>"), "{flag}: {out}");
         assert!(out.contains("veral check"), "{flag}: {out}");
         assert!(out.contains("veral verify"), "{flag}: {out}");
+        assert!(out.contains("absolute record folders"), "{flag}: {out}");
+        assert!(
+            out.contains("TDD requires --red, --red-commit and --repo"),
+            "{flag}: {out}"
+        );
     }
     for flag in ["-V", "--version"] {
         let output = run(&[flag]);
