@@ -1,5 +1,8 @@
 # Veral
 
+[![Linux CI](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml/badge.svg)](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licence)
+
 **Veral is an open-source command-line tool that connects software requirements
 to the tests your team has reviewed and accepted.** It flags changes to that
 evidence, even when the tests still pass.
@@ -106,9 +109,6 @@ The `veral` binary unifies `veral-core` and `veral-verify`. Requirements can des
 system. The implemented test adapter is Rust with cargo-nextest JUnit.
 The workspace forbids unsafe Rust and uses three direct external dependencies
 (`regex`, `serde_json` and `sha2`).
-
-[![Linux CI](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml/badge.svg)](https://github.com/reassembledlabs/veral/actions/workflows/linux.yml)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licence)
 
 ## Licence
 
